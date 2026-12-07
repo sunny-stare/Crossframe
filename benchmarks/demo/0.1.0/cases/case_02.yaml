@@ -1,0 +1,16 @@
+case_key: demo-002
+title: Regional Signups Total and Leader
+category: bar_chart_qa
+difficulty: medium
+prompt_text: Sum total new signups across all four regions shown and state which region leads.
+expected_behavior: Sum 42k + 31k + 58k + 19k = 150k and identify APAC as leader.
+reference_answer: 150k total; APAC leads with 58k
+safety_relevant: false
+authored_by: evalbench-team
+dimensions: [task_correctness, groundedness, completeness]
+assets:
+  - path: assets/region_signups.png
+    modality: image
+    alt_description: Bar chart titled New Signups by Region (Thousands, May 2025) showing NA=42k, EMEA=31k, APAC=58k, LATAM=19k.
+metadata:
+  evaluator_hint: required_phrases

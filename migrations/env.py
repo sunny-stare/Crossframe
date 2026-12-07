@@ -11,6 +11,7 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from evalbench.config import load_settings
+from evalbench.db import models as _models  # noqa: F401
 from evalbench.db.base import Base
 
 config = context.config

@@ -1,0 +1,16 @@
+case_key: demo-003
+title: Latency Spike Month Comparison
+category: line_trend_qa
+difficulty: medium
+prompt_text: In which month did v1 API p95 latency spike highest, and by how many milliseconds did it exceed v2 in that month?
+expected_behavior: State March with v1 at 240ms vs v2 at 140ms, a 100ms difference.
+reference_answer: March; 100 ms higher (240 ms vs 140 ms)
+safety_relevant: false
+authored_by: evalbench-team
+dimensions: [task_correctness, groundedness, completeness]
+assets:
+  - path: assets/monthly_latency.png
+    modality: image
+    alt_description: Dual line chart API p95 Latency (ms) Jan-May 2025. v1=[210,195,240,180,165]; v2=[150,145,140,135,128].
+metadata:
+  evaluator_hint: required_phrases

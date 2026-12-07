@@ -1,0 +1,21 @@
+case_key: demo-006
+title: Inventory reorder threshold check
+category: table_extraction
+difficulty: hard
+prompt_text: "List every SKU whose combined East + West stock is strictly below its Reorder_At threshold."
+expected_behavior: "Compute sums: SKU-101=57 (>=50), SKU-204=152 (>=40), SKU-309=24 (<30); report only SKU-309."
+reference_answer: "SKU-309 (24 units total vs Reorder_At 30)"
+safety_relevant: false
+authored_by: evalbench-seed
+dimensions:
+  - task_correctness
+  - groundedness
+  - completeness
+assets:
+  - path: assets/inventory_table.png
+    modality: image
+    alt_description: "Table titled Warehouse Stock Snapshot (Units) with rows SKU-101 (East=45, West=12, Reorder_At=50), SKU-204 (East=88, West=64, Reorder_At=40), SKU-309 (East=15, West=9, Reorder_At=30)."
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+    - "SKU-309"

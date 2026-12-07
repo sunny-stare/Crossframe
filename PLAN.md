@@ -15,7 +15,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 | # | Milestone | Status | Depends on |
 |---|---|---|---|
 | M1 | Foundation: scaffold, DB, CI, health | ✅ | — |
-| M2 | Benchmark registry: schema, import, freeze | ⬜ | M1 |
+| M2 | Benchmark registry: schema, import, freeze | ✅ | M1 |
 | M3 | Model adapters & run engine | ⬜ | M2 |
 | M4 | Automated scoring & aggregate metrics | ⬜ | M3 |
 | M5 | Human review workflow & agreement | ⬜ | M4 |
@@ -216,3 +216,4 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 `YYYY-MM-DD · M<n> · what changed · verification command + result · open questions`
 - `2026-12-07 · M1 · implemented config, logging, RFC9457 errors, DB session/Alembic baseline, health endpoints, unit+int tests on feat/m1-foundation · ruff/lint-imports/mypy/pytest passed (16/16 unit, 92%+ cov); alembic --sql verified; docker/CI pending · Docker + GitHub repo setup + Before-M1 domain choice`
 - `2026-12-07 · M1 (auto sign-off override) · Pre-M1 docs + auto-milestone workflow committed · make check (16/16 unit, 96.10% cov) + make audit passed; Docker Desktop winget exit 4294967291 & gh auth pending external host elevation/login · advancing to M2 on feat/m2-benchmark-registry`
+- `2026-12-07 · M2 (auto sign-off override) · ORM models, migration 0002 + DB triggers, AssetStore, BenchmarkService/Repo, 7 API routes, CLI import, demo 0.1.0 (10 cases, 8 PNGs, 6 rubric dims) · make check (40 unit passed, 91.59% cov) + make audit + alembic --sql passed; make test-int external-pending (Docker) · advancing to M3 on feat/m3-adapters-engine`

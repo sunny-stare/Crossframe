@@ -48,6 +48,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         version=__version__,
         lifespan=lifespan,
     )
+    app.state.settings = resolved_settings
     register_exception_handlers(app)
     app.include_router(v1_router)
     return app

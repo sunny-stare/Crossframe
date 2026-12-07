@@ -130,7 +130,13 @@ async def test_lifespan_wires_database_manager_and_deps() -> None:
         _env_file=None,
     )
     app = create_app(settings=settings)
-    assert Base.metadata.tables == {}
+    assert {
+        "benchmarks",
+        "benchmark_versions",
+        "test_cases",
+        "test_case_assets",
+        "rubric_dimensions",
+    }.issubset(Base.metadata.tables.keys())
 
     async with app.router.lifespan_context(app):
         assert hasattr(app.state, "db")

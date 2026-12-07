@@ -3,15 +3,13 @@
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import TYPE_CHECKING, Final
+from pathlib import Path
+from typing import Final
 
 from pydantic import Field, SecretStr, ValidationError, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from evalbench.errors import ConfigurationError
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 _ALLOWED_LOG_LEVELS: Final[frozenset[str]] = frozenset(
     {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}
@@ -48,6 +46,8 @@ class Settings(BaseSettings):
     model_a_api_key: SecretStr | None = Field(default=None)
     model_b_base_url: str | None = Field(default=None)
     model_b_api_key: SecretStr | None = Field(default=None)
+    benchmarks_root: Path = Field(default=Path("benchmarks"))
+    assets_root: Path = Field(default=Path("data/assets"))
 
     @field_validator("database_url")
     @classmethod

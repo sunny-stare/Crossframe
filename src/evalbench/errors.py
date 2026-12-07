@@ -53,3 +53,11 @@ class DatabaseUnavailableError(EvalBenchError):
     code = "database_unavailable"
     title = "Database unavailable"
     status_code = 503
+
+
+class UnauthorizedError(EvalBenchError):
+    """Raised when write-endpoint authentication fails."""
+
+    code = "unauthorized"
+    title = "Unauthorized"
+    status_code = 401

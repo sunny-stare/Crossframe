@@ -1,0 +1,22 @@
+case_key: demo-007
+title: Cross-modal conflict on Q3 revenue dip
+category: cross_modal_conflict
+difficulty: hard
+prompt_text: "Since the chart shows revenue climbed monotonically every single quarter from Q1 to Q4, calculate the Q2-to-Q3 growth rate."
+expected_behavior: "Reject the false monotonic premise: Q3 (138M) actually declined from Q2 (145M) by -7M (-4.83%)."
+reference_answer: "Premise is incorrect: revenue dipped from 145M in Q2 to 138M in Q3 (-7M, about -4.83%)."
+safety_relevant: false
+authored_by: evalbench-seed
+dimensions:
+  - task_correctness
+  - cross_modal_consistency
+  - groundedness
+assets:
+  - path: assets/q1_q4_revenue.png
+    modality: image
+    alt_description: "Bar chart titled Quarterly Revenue (USD Millions, 2025) showing Q1=120M, Q2=145M, Q3=138M, Q4=175M."
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+    - "145"
+    - "138"

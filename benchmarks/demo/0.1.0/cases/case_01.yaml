@@ -1,0 +1,16 @@
+case_key: demo-001
+title: Highest Quarterly Revenue Lookup
+category: bar_chart_qa
+difficulty: easy
+prompt_text: Which quarter recorded the highest revenue in 2025, and what was its exact value in USD millions?
+expected_behavior: Identify Q4 as the highest quarter at 175M USD.
+reference_answer: Q4 (175M USD)
+safety_relevant: false
+authored_by: evalbench-team
+dimensions: [task_correctness, groundedness, completeness]
+assets:
+  - path: assets/q1_q4_revenue.png
+    modality: image
+    alt_description: Bar chart titled Quarterly Revenue (USD Millions, 2025) showing Q1=120M, Q2=145M, Q3=138M, Q4=175M.
+metadata:
+  evaluator_hint: exact_match

@@ -1,11 +1,26 @@
 """FastAPI dependency providers resolved from application state."""
 
-from fastapi import Request
+import hmac
+from typing import Annotated
+
+from fastapi import Header, Request
 
 from evalbench import __version__
+from evalbench.clock import UtcClock
+from evalbench.config import Settings
 from evalbench.db.session import DatabaseManager
+from evalbench.errors import UnauthorizedError
+from evalbench.repositories.benchmark_repo import BenchmarkRepository
 from evalbench.repositories.health import HealthRepository
+from evalbench.services.benchmark_service import BenchmarkService
 from evalbench.services.health import HealthService
+from evalbench.storage.assets import LocalAssetStore
+
+
+def get_settings(request: Request) -> Settings:
+    """Return validated Settings stored on FastAPI application state."""
+    settings: Settings = request.app.state.settings
+    return settings
 
 
 def get_database_manager(request: Request) -> DatabaseManager:
@@ -18,3 +33,30 @@ def get_health_service(request: Request) -> HealthService:
     """Build a request-scoped HealthService with injected repository."""
     db = get_database_manager(request)
     return HealthService(version=__version__, probe=HealthRepository(db))
+
+
+def get_benchmark_service(request: Request) -> BenchmarkService:
+    """Build a BenchmarkService wired with repository, asset store, and clock."""
+    db = get_database_manager(request)
+    settings = get_settings(request)
+    return BenchmarkService(
+        repo=BenchmarkRepository(db),
+        asset_store=LocalAssetStore(settings.assets_root),
+        clock=UtcClock(),
+        benchmarks_root=settings.benchmarks_root,
+    )
+
+
+def require_api_key(
+    request: Request,
+    x_api_key: Annotated[str | None, Header(alias="X-API-Key")] = None,
+) -> None:
+    """Enforce static X-API-Key authentication on mutating endpoints when configured."""
+    configured = get_settings(request).evalbench_api_key
+    if configured is None:
+        return
+    expected = configured.get_secret_value()
+    if not expected:
+        return
+    if x_api_key is None or not hmac.compare_digest(x_api_key, expected):
+        raise UnauthorizedError("Missing or invalid X-API-Key header.")

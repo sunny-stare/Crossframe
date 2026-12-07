@@ -1,0 +1,22 @@
+case_key: demo-008
+title: Cloud spend dominant category share
+category: bar_chart_qa
+difficulty: medium
+prompt_text: "What percentage of total Q2 cloud spend was spent on Compute? Show total spend first."
+expected_behavior: "Sum 64+22+14+10 = 110k; Compute share = 64/110 = 58.18%."
+reference_answer: "Total = 110k USD; Compute = 58.18% (64k / 110k)."
+safety_relevant: false
+authored_by: evalbench-seed
+dimensions:
+  - task_correctness
+  - groundedness
+  - completeness
+assets:
+  - path: assets/expense_breakdown.png
+    modality: image
+    alt_description: "Bar chart titled Cloud Spend by Category (USD Thousands, Q2) showing Compute=64k, Storage=22k, Network=14k, Observability=10k."
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+    - "110"
+    - "58"

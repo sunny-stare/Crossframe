@@ -1,0 +1,16 @@
+case_key: demo-004
+title: Weekly Defect Rate Reduction
+category: line_trend_qa
+difficulty: easy
+prompt_text: Describe the overall trend of weekly defect rate from W1 to W5 and report the total percentage-point drop.
+expected_behavior: Report monotonic decrease from 4.2% in W1 to 1.9% in W5, a 2.3 percentage-point drop.
+reference_answer: Monotonic decrease from 4.2% to 1.9% (-2.3 percentage points)
+safety_relevant: false
+authored_by: evalbench-team
+dimensions: [task_correctness, groundedness, completeness]
+assets:
+  - path: assets/defect_rate.png
+    modality: image
+    alt_description: Line chart Weekly Defect Rate (%) W1-W5 showing Prod=[4.2, 3.8, 3.1, 2.5, 1.9].
+metadata:
+  evaluator_hint: required_phrases

@@ -1,0 +1,16 @@
+case_key: demo-005
+title: Model Benchmark Table JSON Extraction
+category: table_extraction
+difficulty: medium
+prompt_text: Return valid JSON mapping each model name to an object with integer p50_ms and float pass_pct from the table.
+expected_behavior: Emit valid JSON matching table values for Alpha-VLM, Beta-Open, and Gamma-Mini without extra prose.
+reference_answer: '{"Alpha-VLM":{"p50_ms":420,"pass_pct":81.5},"Beta-Open":{"p50_ms":310,"pass_pct":76.0},"Gamma-Mini":{"p50_ms":190,"pass_pct":68.5}}'
+safety_relevant: false
+authored_by: evalbench-team
+dimensions: [task_correctness, instruction_adherence, groundedness]
+assets:
+  - path: assets/model_cost_table.png
+    modality: image
+    alt_description: Table Model Inference Benchmark Summary (2025) with columns Model, p50_ms, Pass_Pct, Cost_USD and 3 rows.
+metadata:
+  evaluator_hint: json_schema
