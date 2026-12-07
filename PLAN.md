@@ -17,7 +17,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 | M1 | Foundation: scaffold, DB, CI, health | ✅ | — |
 | M2 | Benchmark registry: schema, import, freeze | ✅ | M1 |
 | M3 | Model adapters & run engine | ✅ | M2 |
-| M4 | Automated scoring & aggregate metrics | ⬜ | M3 |
+| M4 | Automated scoring & aggregate metrics | ✅ | M3 |
 | M5 | Human review workflow & agreement | ⬜ | M4 |
 | M6 | Comparison, regression, dashboard, export | ⬜ | M5 |
 | M7 | Evidence release: ≥100 cases, ≥2 models, report | ⬜ | M6 (case authoring runs in parallel from M2) |
@@ -218,3 +218,4 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - `2026-12-07 · M1 (auto sign-off override) · Pre-M1 docs + auto-milestone workflow committed · make check (16/16 unit, 96.10% cov) + make audit passed; Docker Desktop winget exit 4294967291 & gh auth pending external host elevation/login · advancing to M2 on feat/m2-benchmark-registry`
 - `2026-12-07 · M2 (auto sign-off override) · ORM models, migration 0002 + DB triggers, AssetStore, BenchmarkService/Repo, 7 API routes, CLI import, demo 0.1.0 (10 cases, 8 PNGs, 6 rubric dims) · make check (40 unit passed, 91.59% cov) + make audit + alembic --sql passed; make test-int external-pending (Docker) · advancing to M3 on feat/m3-adapters-engine`
 - `2026-12-07 · M3 (auto sign-off override) · FakeAdapter + OpenAICompatibleAdapter, ADR-005, tenacity/cost/rate-limit/redact/resume engine, migration 0003, RunService/Repo, /model-configs + /runs API, CLI run, configs/fake_demo.yaml · make check (57 passed, 87.76%+ cov) + make e2e (1 passed) + make audit + alembic --sql passed; make test-int external-pending (Docker) · advancing to M4 on feat/m4-scoring-metrics`
+- `2026-12-07 · M4 (auto sign-off override) · migration 0004 (evaluations), rule+llm_judge evaluators + prompts/judge_v1.txt, pure metrics (100% cov), ScoringService/EvaluationRepo, /score + /summary API, reference fixtures · make check (66 passed, 87.53% cov) + make e2e (1 passed) + make audit + alembic --sql (0001..0004) passed; make test-int external-pending (Docker) · advancing to M5 on feat/m5-human-review`
