@@ -13,12 +13,14 @@ from evalbench.errors import UnauthorizedError
 from evalbench.repositories.benchmark_repo import BenchmarkRepository
 from evalbench.repositories.evaluation_repo import EvaluationRepository
 from evalbench.repositories.health import HealthRepository
+from evalbench.repositories.review_repo import ReviewRepository
 from evalbench.repositories.run_repo import RunRepository
 from evalbench.services.benchmark_service import BenchmarkService
 from evalbench.services.health import HealthService
+from evalbench.services.review_service import ReviewService
 from evalbench.services.run_service import RunService
 from evalbench.services.scoring_service import ScoringService
-from evalbench.storage.assets import LocalAssetStore
+from evalbench.storage.assets import AssetStore, LocalAssetStore
 
 
 def get_settings(request: Request) -> Settings:
@@ -75,6 +77,17 @@ def get_scoring_service(request: Request) -> ScoringService:
         asset_store=LocalAssetStore(settings.assets_root),
         secret_resolver=resolve_env_secret,
     )
+
+
+def get_asset_store(request: Request) -> AssetStore:
+    """Return local AssetStore configured on application settings."""
+    return LocalAssetStore(get_settings(request).assets_root)
+
+
+def get_review_service(request: Request) -> ReviewService:
+    """Build a request-scoped ReviewService with repository and clock."""
+    db = get_database_manager(request)
+    return ReviewService(repo=ReviewRepository(db), clock=UtcClock())
 
 
 def require_api_key(

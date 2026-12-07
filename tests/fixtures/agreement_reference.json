@@ -1,0 +1,11 @@
+{
+  "binary_rater_a": [true, true, false, false, true, false],
+  "binary_rater_b": [true, true, false, true, true, false],
+  "expected_cohens_kappa": 0.666667,
+  "ordinal_reliability_matrix": [
+    [4, 3, 1, 0, 4, 2],
+    [4, 3, 1, 2, 4, 2],
+    [4, 4, 1, 1, 3, 2]
+  ],
+  "expected_krippendorffs_alpha": 0.848993
+}
