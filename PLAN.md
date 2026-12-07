@@ -12,7 +12,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 
 | # | Milestone | Status | Depends on |
 |---|---|---|---|
-| M1 | Foundation: scaffold, DB, CI, health | ⬜ | — |
+| M1 | Foundation: scaffold, DB, CI, health | 🟨 | — |
 | M2 | Benchmark registry: schema, import, freeze | ⬜ | M1 |
 | M3 | Model adapters & run engine | ⬜ | M2 |
 | M4 | Automated scoring & aggregate metrics | ⬜ | M3 |
@@ -212,3 +212,4 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 ## Session log (agents: append one line per session)
 
 `YYYY-MM-DD · M<n> · what changed · verification command + result · open questions`
+- `2026-12-07 · M1 · implemented config, logging, RFC9457 errors, DB session/Alembic baseline, health endpoints, unit+int tests on feat/m1-foundation · ruff/lint-imports/mypy/pytest passed (16/16 unit, 92%+ cov); alembic --sql verified; docker/CI pending · Docker + GitHub repo setup + Before-M1 domain choice`
