@@ -5,7 +5,8 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Header, Query, status
 
-from evalbench.api.deps import get_run_service, require_api_key
+from evalbench.api.deps import get_run_service, get_scoring_service, require_api_key
+from evalbench.schemas.evaluation import RunSummaryResponse, ScoreRunRequest, ScoreRunResponse
 from evalbench.schemas.run import (
     PaginatedRunResults,
     PaginatedRuns,
@@ -15,6 +16,7 @@ from evalbench.schemas.run import (
     RunResultStatus,
 )
 from evalbench.services.run_service import RunService
+from evalbench.services.scoring_service import ScoringService
 
 router = APIRouter(prefix="/runs", tags=["runs"])
 
@@ -98,3 +100,26 @@ async def resume_run(
 ) -> RunAcceptedResponse:
     """Resume a failed/cancelled run for missing, errored, or timed-out cases."""
     return await service.resume_run(run_id)
+
+
+@router.post(
+    "/{run_id}/score",
+    response_model=ScoreRunResponse,
+    dependencies=[Depends(require_api_key)],
+)
+async def score_run(
+    run_id: UUID,
+    service: Annotated[ScoringService, Depends(get_scoring_service)],
+    body: ScoreRunRequest | None = None,
+) -> ScoreRunResponse:
+    """Score run results idempotently using deterministic rules and optional LLM judge."""
+    return await service.score_run(run_id, body)
+
+
+@router.get("/{run_id}/summary", response_model=RunSummaryResponse)
+async def get_run_summary(
+    run_id: UUID,
+    service: Annotated[ScoringService, Depends(get_scoring_service)],
+) -> RunSummaryResponse:
+    """Return aggregate per-dimension pass rates, p50/p95 latency, cost, and error counts."""
+    return await service.summarize_run(run_id)

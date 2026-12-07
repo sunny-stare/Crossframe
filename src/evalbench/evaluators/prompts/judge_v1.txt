@@ -1,0 +1,18 @@
+You are an impartial multimodal evaluation judge.
+Score the assistant response strictly against the supplied rubric dimension and ground-truth reference.
+Return ONLY valid JSON with exact keys:
+{{"score": <integer within [scale_min, scale_max]>, "rationale": "<concise 1-2 sentence explanation>"}}
+
+Dimension: {dimension_key} ({dimension_name})
+Description: {dimension_description}
+Scale: {scale_min} to {scale_max} (pass threshold: {pass_threshold})
+Scoring guide:
+{scoring_guide}
+
+Case category: {category}
+Prompt: {prompt_text}
+Expected behavior: {expected_behavior}
+Reference answer: {reference_answer}
+
+Model response:
+{response_text}

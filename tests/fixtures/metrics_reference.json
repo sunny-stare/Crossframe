@@ -1,0 +1,25 @@
+{
+  "latencies_ms": [120, 150, 200, 210, 240, 300, 310, 400, 500, 1000],
+  "expected_p50_ms": 270.0,
+  "expected_p95_ms": 775.0,
+  "observations": [
+    ["task_correctness", "rule", true],
+    ["task_correctness", "rule", true],
+    ["task_correctness", "rule", false],
+    ["task_correctness", "llm_judge", false],
+    ["safety", "rule", true],
+    ["safety", "rule", true]
+  ],
+  "expected_pass_rates": [
+    {"dimension_key": "safety", "evaluator_type": "rule", "passed": 2, "scored": 2, "pass_rate": 1.0},
+    {"dimension_key": "task_correctness", "evaluator_type": "llm_judge", "passed": 0, "scored": 1, "pass_rate": 0.0},
+    {"dimension_key": "task_correctness", "evaluator_type": "rule", "passed": 2, "scored": 3, "pass_rate": 0.666667}
+  ],
+  "costs_usd": ["0.0010", "0.0020", null, "0.0030"],
+  "expected_total_cost_usd": "0.00600000",
+  "expected_cost_per_case_usd": "0.00200000",
+  "expected_cases_with_cost": 3,
+  "statuses": ["ok", "ok", "timeout", "error", "ok", "refused_by_provider"],
+  "expected_status_counts": {"error": 1, "ok": 3, "refused_by_provider": 1, "timeout": 1},
+  "expected_failures": {"error": 1, "refused_by_provider": 1, "timeout": 1}
+}

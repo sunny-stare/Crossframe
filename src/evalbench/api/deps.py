@@ -11,11 +11,13 @@ from evalbench.config import Settings, resolve_env_secret
 from evalbench.db.session import DatabaseManager
 from evalbench.errors import UnauthorizedError
 from evalbench.repositories.benchmark_repo import BenchmarkRepository
+from evalbench.repositories.evaluation_repo import EvaluationRepository
 from evalbench.repositories.health import HealthRepository
 from evalbench.repositories.run_repo import RunRepository
 from evalbench.services.benchmark_service import BenchmarkService
 from evalbench.services.health import HealthService
 from evalbench.services.run_service import RunService
+from evalbench.services.scoring_service import ScoringService
 from evalbench.storage.assets import LocalAssetStore
 
 
@@ -60,6 +62,17 @@ def get_run_service(request: Request) -> RunService:
         repo=RunRepository(db),
         asset_store=LocalAssetStore(settings.assets_root),
         clock=UtcClock(),
+        secret_resolver=resolve_env_secret,
+    )
+
+
+def get_scoring_service(request: Request) -> ScoringService:
+    """Build a request-scoped ScoringService with repository and secret resolver."""
+    db = get_database_manager(request)
+    settings = get_settings(request)
+    return ScoringService(
+        repo=EvaluationRepository(db),
+        asset_store=LocalAssetStore(settings.assets_root),
         secret_resolver=resolve_env_secret,
     )
 
