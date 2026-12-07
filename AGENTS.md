@@ -120,8 +120,11 @@ Paste the relevant command output summary in your final message. Never claim tes
 - Smallest vertical slice first; commit often with Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`).
 - Do not refactor unrelated code. Do not rename public contracts without updating `ARCHITECTURE.md`.
 - If `ARCHITECTURE.md` and the code disagree, update `ARCHITECTURE.md` in the same PR (or stop and ask).
-- If requirements are ambiguous or a decision is marked **open** in the ADR index, **ask** — don't guess.
-- When a milestone's acceptance criteria are all met, tick it in `PLAN.md`, then stop. Don't start the next one unprompted.
+- If requirements are ambiguous or a decision is marked **open** in the ADR index, choose the pro-market,
+  production-SWE-aligned option, record the rationale and trade-offs, and keep moving.
+- Post-milestone checks run automatically (`make check`, `make test-int` when Docker is available, `make audit`);
+  auto-tick `PLAN.md` without waiting for manual tick confirmation, display a sign-off notice of verified vs.
+  external-pending checks, and proceed immediately to the next milestone on a fresh branch.
 
 ## 10. Definition of Done (checklist for every PR)
 

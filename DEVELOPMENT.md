@@ -125,12 +125,10 @@ Repository → **Code → Codespaces → Create**. The dev container runs `make 
 For **each** milestone in `PLAN.md`:
 
 1. `git switch -c feat/m<n>-<slug>`
-2. Paste this prompt into a **fresh** agent session:
-   > Read AGENTS.md, ARCHITECTURE.md and PLAN.md. We are on milestone **M<n>**. Restate its acceptance criteria and list the files you will create or change. Wait for my "go" — then implement the smallest vertical slice first, with tests. Do not touch other milestones. Finish only when `make check` (and `make test-int` if DB/API changed) is green, and report the exact results.
-3. Review the plan; say "go". Review the diff yourself — you must be able to explain every design decision (the build plan's rule before listing a skill on a resume).
-4. Commit in small steps; push; open a PR (template auto-fills); wait for CI; squash-merge.
-5. Tick the milestone in `PLAN.md` and append one line to its session log.
-6. Close the session. Start the next milestone fresh (small context = fewer hallucinations).
+2. Run the milestone vertically with tests:
+   > Read AGENTS.md, ARCHITECTURE.md and PLAN.md. We are on milestone **M<n>**. Restate its acceptance criteria and list the files you will create or change, then implement the smallest vertical slice first, with tests. Do not touch later milestones prematurely. Run `make check` (and `make test-int` when Docker is available), auto-tick `PLAN.md`, display the sign-off status, and continue to the next milestone.
+3. Commit in small steps; push and open/merge PRs when GitHub is configured.
+4. Auto-tick the milestone in `PLAN.md` and append one line to its session log.
 
 Review heuristics for agent output: search for `Any`, `# type: ignore`, bare `except`, inline prompts, hard-coded keys, tests without assertions, and metrics numbers typed by hand.
 

@@ -4,9 +4,11 @@ Seven small, sequential milestones. Each is sized to fit in one focused agent se
 ≤ ~400 changed lines per PR**) and ends in something runnable and tested. Do them **in order**; do not
 read ahead or build ahead.
 
-**How to use with an agent:** start each session with
-> "Read AGENTS.md, ARCHITECTURE.md and PLAN.md. Implement milestone **M<n>** only. Restate acceptance
-> criteria first, list files you'll touch, then implement. Stop when criteria are met and `make check` is green."
+**How to use with an agent (auto-verified workflow):** start with
+> "Read AGENTS.md, ARCHITECTURE.md and PLAN.md. Implement milestone **M<n>**. Restate acceptance
+> criteria first, list files you'll touch, then implement. Run all local checks automatically (`make check`,
+> `make test-int` when Docker is available, `make audit`), auto-tick `PLAN.md` (no manual tick gate),
+> display the sign-off notice, and continue straight to the next milestone."
 
 Status legend: ⬜ not started · 🟨 in progress · ✅ done
 
