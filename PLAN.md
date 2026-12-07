@@ -24,11 +24,11 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 
 ## Before M1 — decisions to make (≈1 hour, no code)
 
-- [ ] Pick the **narrow domain** for the benchmark (e.g., *chart & table reading*, *UI-screenshot QA*,
+- [x] Pick the **narrow domain** for the benchmark (e.g., *chart & table reading*, *UI-screenshot QA*,
       *document-image grounding*). Write 1 page in `docs/test-set-design.md`: scope, inclusion/exclusion
       criteria, difficulty levels, categories, authoring protocol, license of assets.
-- [ ] Define success metrics you will report (see §Evidence in M7) and the 6 rubric dimensions with 0–4 scoring guides.
-- [ ] Draft the error taxonomy (`docs/error-taxonomy.md`, ~10–15 tags, e.g. `hallucinated_object`,
+- [x] Define success metrics you will report (see §Evidence in M7) and the 6 rubric dimensions with 0–4 scoring guides.
+- [x] Draft the error taxonomy (`docs/error-taxonomy.md`, ~10–15 tags, e.g. `hallucinated_object`,
       `ocr_misread`, `ignored_constraint`, `unsafe_compliance`, `over_refusal`, `inconsistent_with_image`).
 - [ ] **Repo & GitHub setup** — follow `DEVELOPMENT.md` §2–§3 (scaffold files already exist; create the GitHub repo, enable security features, protect `main` after first CI run).
 - [ ] Choose the exact two models for ADR-005 (decided: hosted frontier VLM + open-weight VLM, one OpenAI-compatible adapter). Verify current model IDs/prices that day; record estimated total API cost.
