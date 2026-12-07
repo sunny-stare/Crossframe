@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from enum import StrEnum
 from pathlib import Path
 from typing import Final
@@ -94,3 +95,12 @@ def load_settings(*, env_file: Path | str | None = ".env") -> Settings:
             for err in exc.errors()
         )
         raise ConfigurationError(f"Invalid configuration: {issues}") from exc
+
+
+def resolve_env_secret(env_var_name: str) -> str | None:
+    """Read an optional runtime secret by env var name (only config.py reads os.environ)."""
+    value = os.environ.get(env_var_name)
+    if value is None:
+        return None
+    stripped = value.strip()
+    return stripped or None

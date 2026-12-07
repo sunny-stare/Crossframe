@@ -7,13 +7,15 @@ from fastapi import Header, Request
 
 from evalbench import __version__
 from evalbench.clock import UtcClock
-from evalbench.config import Settings
+from evalbench.config import Settings, resolve_env_secret
 from evalbench.db.session import DatabaseManager
 from evalbench.errors import UnauthorizedError
 from evalbench.repositories.benchmark_repo import BenchmarkRepository
 from evalbench.repositories.health import HealthRepository
+from evalbench.repositories.run_repo import RunRepository
 from evalbench.services.benchmark_service import BenchmarkService
 from evalbench.services.health import HealthService
+from evalbench.services.run_service import RunService
 from evalbench.storage.assets import LocalAssetStore
 
 
@@ -44,6 +46,21 @@ def get_benchmark_service(request: Request) -> BenchmarkService:
         asset_store=LocalAssetStore(settings.assets_root),
         clock=UtcClock(),
         benchmarks_root=settings.benchmarks_root,
+    )
+
+
+def get_run_service(request: Request) -> RunService:
+    """Return app-scoped RunService (or build lazily when lifespan wasn't invoked)."""
+    existing: RunService | None = getattr(request.app.state, "run_service", None)
+    if existing is not None:
+        return existing
+    db = get_database_manager(request)
+    settings = get_settings(request)
+    return RunService(
+        repo=RunRepository(db),
+        asset_store=LocalAssetStore(settings.assets_root),
+        clock=UtcClock(),
+        secret_resolver=resolve_env_secret,
     )
 
 

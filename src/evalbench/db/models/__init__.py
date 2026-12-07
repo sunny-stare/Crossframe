@@ -7,11 +7,15 @@ from evalbench.db.models.benchmark import (
     TestCase,
     TestCaseAsset,
 )
+from evalbench.db.models.run import ModelConfig, Run, RunResult
 
 __all__ = [
     "Benchmark",
     "BenchmarkVersion",
+    "ModelConfig",
     "RubricDimension",
+    "Run",
+    "RunResult",
     "TestCase",
     "TestCaseAsset",
 ]

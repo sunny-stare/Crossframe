@@ -10,9 +10,13 @@ from fastapi import FastAPI
 from evalbench import __version__
 from evalbench.api.errors import register_exception_handlers
 from evalbench.api.v1 import router as v1_router
-from evalbench.config import Settings, load_settings
+from evalbench.clock import UtcClock
+from evalbench.config import Settings, load_settings, resolve_env_secret
 from evalbench.db.session import DatabaseManager
 from evalbench.logging import configure_logging, get_logger
+from evalbench.repositories.run_repo import RunRepository
+from evalbench.services.run_service import RunService
+from evalbench.storage.assets import LocalAssetStore
 
 if TYPE_CHECKING:
     from collections.abc import AsyncIterator
@@ -34,12 +38,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         db = DatabaseManager(resolved_settings.database_url.get_secret_value())
+        run_service = RunService(
+            repo=RunRepository(db),
+            asset_store=LocalAssetStore(resolved_settings.assets_root),
+            clock=UtcClock(),
+            secret_resolver=resolve_env_secret,
+        )
         app.state.settings = resolved_settings
         app.state.db = db
+        app.state.run_service = run_service
         logger.info("api_started", environment=resolved_settings.environment.value)
         try:
             yield
         finally:
+            await run_service.shutdown()
             await db.dispose()
             logger.info("api_stopped")
 
