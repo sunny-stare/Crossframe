@@ -261,7 +261,7 @@ supported on `POST /runs`; all IDs UUIDs; times ISO-8601 UTC. OpenAPI is generat
 | `POST /reviews` | submit a review | body below |
 | `GET /agreement` | κ/α for a benchmark version | `?benchmark_version_id=&dimension=` |
 | `POST /comparisons` | create baseline-vs-candidate comparison | |
-| `GET /comparisons/{id}` , `/findings` | results | |
+| `GET /comparisons`, `GET /comparisons/{id}`, `/findings` | list / results | |
 | `GET /runs/{id}/export?format=json\|csv` | evaluation report | streamed |
 | `GET /comparisons/{id}/export?format=json\|csv` | regression report | |
 

@@ -11,11 +11,15 @@ from evalbench.config import Settings, resolve_env_secret
 from evalbench.db.session import DatabaseManager
 from evalbench.errors import UnauthorizedError
 from evalbench.repositories.benchmark_repo import BenchmarkRepository
+from evalbench.repositories.comparison_repo import ComparisonRepository
 from evalbench.repositories.evaluation_repo import EvaluationRepository
+from evalbench.repositories.export_repo import ExportRepository
 from evalbench.repositories.health import HealthRepository
 from evalbench.repositories.review_repo import ReviewRepository
 from evalbench.repositories.run_repo import RunRepository
 from evalbench.services.benchmark_service import BenchmarkService
+from evalbench.services.comparison_service import ComparisonService
+from evalbench.services.export_service import ExportService
 from evalbench.services.health import HealthService
 from evalbench.services.review_service import ReviewService
 from evalbench.services.run_service import RunService
@@ -88,6 +92,18 @@ def get_review_service(request: Request) -> ReviewService:
     """Build a request-scoped ReviewService with repository and clock."""
     db = get_database_manager(request)
     return ReviewService(repo=ReviewRepository(db), clock=UtcClock())
+
+
+def get_comparison_service(request: Request) -> ComparisonService:
+    """Build a request-scoped ComparisonService with repository."""
+    db = get_database_manager(request)
+    return ComparisonService(repo=ComparisonRepository(db))
+
+
+def get_export_service(request: Request) -> ExportService:
+    """Build a request-scoped ExportService with repository."""
+    db = get_database_manager(request)
+    return ExportService(repo=ExportRepository(db))
 
 
 def require_api_key(

@@ -20,7 +20,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 | M4 | Automated scoring & aggregate metrics | ✅ | M3 |
 | M5 | Human review workflow & agreement | ✅ | M4 |
 | Phase A | Crossframe branding, GitHub remote & CI baseline | ✅ | M5 |
-| Phase B | Comparison, regression, dashboard, export | ⬜ | Phase A |
+| Phase B | Comparison, regression, dashboard, export | ✅ | Phase A |
 | Phase C | Evidence release & 12/12 production checklist | ⬜ | Phase B (case authoring runs in parallel) |
 
 ---
@@ -258,3 +258,4 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - `2026-12-07 · M4 (auto sign-off override) · migration 0004 (evaluations), rule+llm_judge evaluators + prompts/judge_v1.txt, pure metrics (100% cov), ScoringService/EvaluationRepo, /score + /summary API, reference fixtures · make check (66 passed, 87.53% cov) + make e2e (1 passed) + make audit + alembic --sql (0001..0004) passed; make test-int external-pending (Docker) · advancing to M5 on feat/m5-human-review`
 - `2026-12-07 · M5 (auto sign-off override) · migration 0005 (reviewers/reviews/error_tags + 12 seeded tags), kappa/alpha metrics, ReviewService/Repo, /review-queue + /reviews + /agreement + /assets API, Streamlit pages 1 & 4 · make check (71 passed, 88.08% cov) + make e2e (1 passed) + make audit + alembic --sql (0001..0005) passed; make test-int & UI smoke screenshot external-pending · advancing to M6 on feat/m6-comparison-export`
 - `2026-12-08 · Phase A · Crossframe branding, multi-session phases in PLAN.md, AGENTS.md §11 update, fixed Alembic async loop in migrations/env.py + multi-stmt DDL in 0002 + integration assertions (PR #7) · CI run 48120808974: quality (24s), security (18s), integration/make test-int (45s), docker (1m25s) ALL PASSED + local make check (71 passed, 88.08% cov) · ready for Phase B`
+- `2026-12-09 · Phase B · migration 0006 (comparisons/comparison_findings/audit_log), pure paired stats (McNemar/Wilcoxon/disagreement) + tag/TF-IDF-KMeans clustering, ComparisonService/Repo, ExportService/Repo (streamed JSON/CSV), /comparisons + /export API, CLI export + regression-check, Streamlit pages 2 & 3, contract/unit/e2e/int tests on feat/phase-b-comparison-export · make check (82 passed, 87.74% cov) + make e2e (2 passed) + make audit + alembic --sql passed; make test-int external-pending (no Docker on host, covered by CI) · ready for Phase C`

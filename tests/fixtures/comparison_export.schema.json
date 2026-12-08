@@ -1,0 +1,365 @@
+{
+  "$defs": {
+    "ComparisonFindingDTO": {
+      "description": "Single paired (test_case, dimension) comparison finding.",
+      "properties": {
+        "baseline_score": {
+          "title": "Baseline Score",
+          "type": "integer"
+        },
+        "candidate_score": {
+          "title": "Candidate Score",
+          "type": "integer"
+        },
+        "case_key": {
+          "title": "Case Key",
+          "type": "string"
+        },
+        "comparison_id": {
+          "format": "uuid",
+          "title": "Comparison Id",
+          "type": "string"
+        },
+        "delta": {
+          "title": "Delta",
+          "type": "integer"
+        },
+        "dimension_key": {
+          "title": "Dimension Key",
+          "type": "string"
+        },
+        "evaluator_basis": {
+          "$ref": "#/$defs/EvaluatorBasis"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/FindingKind"
+        },
+        "test_case_id": {
+          "format": "uuid",
+          "title": "Test Case Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "comparison_id",
+        "test_case_id",
+        "case_key",
+        "dimension_key",
+        "baseline_score",
+        "candidate_score",
+        "delta",
+        "kind",
+        "evaluator_basis"
+      ],
+      "title": "ComparisonFindingDTO",
+      "type": "object"
+    },
+    "ComparisonSummaryPayload": {
+      "description": "JSONB summary payload stored on a Comparison record.",
+      "properties": {
+        "dimensions": {
+          "items": {
+            "$ref": "#/$defs/DimensionComparisonSummary"
+          },
+          "title": "Dimensions",
+          "type": "array"
+        },
+        "evaluator_basis": {
+          "$ref": "#/$defs/EvaluatorBasis"
+        },
+        "human_vs_auto_disagreement": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvaluatorDisagreementDTO"
+          },
+          "title": "Human Vs Auto Disagreement",
+          "type": "array"
+        },
+        "paired_cases": {
+          "title": "Paired Cases",
+          "type": "integer"
+        },
+        "rationale_clusters": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RationaleClusterDTO"
+          },
+          "title": "Rationale Clusters",
+          "type": "array"
+        },
+        "tag_clusters": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TagClusterDTO"
+          },
+          "title": "Tag Clusters",
+          "type": "array"
+        }
+      },
+      "required": [
+        "paired_cases",
+        "evaluator_basis",
+        "dimensions"
+      ],
+      "title": "ComparisonSummaryPayload",
+      "type": "object"
+    },
+    "DimensionComparisonSummary": {
+      "description": "Paired delta and statistical significance summary for one rubric dimension.",
+      "properties": {
+        "baseline_mean": {
+          "title": "Baseline Mean",
+          "type": "number"
+        },
+        "baseline_pass_rate": {
+          "title": "Baseline Pass Rate",
+          "type": "number"
+        },
+        "candidate_mean": {
+          "title": "Candidate Mean",
+          "type": "number"
+        },
+        "candidate_pass_rate": {
+          "title": "Candidate Pass Rate",
+          "type": "number"
+        },
+        "dimension_key": {
+          "title": "Dimension Key",
+          "type": "string"
+        },
+        "evaluator_basis": {
+          "$ref": "#/$defs/EvaluatorBasis"
+        },
+        "improved_count": {
+          "title": "Improved Count",
+          "type": "integer"
+        },
+        "mcnemar_p_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mcnemar P Value"
+        },
+        "mean_delta": {
+          "title": "Mean Delta",
+          "type": "number"
+        },
+        "paired_n": {
+          "title": "Paired N",
+          "type": "integer"
+        },
+        "regressed_count": {
+          "title": "Regressed Count",
+          "type": "integer"
+        },
+        "unchanged_count": {
+          "title": "Unchanged Count",
+          "type": "integer"
+        },
+        "wilcoxon_p_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Wilcoxon P Value"
+        }
+      },
+      "required": [
+        "dimension_key",
+        "evaluator_basis",
+        "paired_n",
+        "baseline_mean",
+        "candidate_mean",
+        "mean_delta",
+        "baseline_pass_rate",
+        "candidate_pass_rate",
+        "regressed_count",
+        "improved_count",
+        "unchanged_count",
+        "mcnemar_p_value",
+        "wilcoxon_p_value"
+      ],
+      "title": "DimensionComparisonSummary",
+      "type": "object"
+    },
+    "EvaluatorBasis": {
+      "description": "Evaluator source used when pairing baseline and candidate dimension scores.",
+      "enum": [
+        "rule",
+        "human",
+        "combined"
+      ],
+      "title": "EvaluatorBasis",
+      "type": "string"
+    },
+    "EvaluatorDisagreementDTO": {
+      "description": "Human vs automated evaluator disagreement metrics for one dimension.",
+      "properties": {
+        "dimension_key": {
+          "title": "Dimension Key",
+          "type": "string"
+        },
+        "disagreement_count": {
+          "title": "Disagreement Count",
+          "type": "integer"
+        },
+        "disagreement_rate": {
+          "title": "Disagreement Rate",
+          "type": "number"
+        },
+        "mean_abs_score_delta": {
+          "title": "Mean Abs Score Delta",
+          "type": "number"
+        },
+        "paired_n": {
+          "title": "Paired N",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "dimension_key",
+        "paired_n",
+        "disagreement_count",
+        "disagreement_rate",
+        "mean_abs_score_delta"
+      ],
+      "title": "EvaluatorDisagreementDTO",
+      "type": "object"
+    },
+    "ExportComparisonHeader": {
+      "description": "Comparison header inside comparison export.",
+      "properties": {
+        "baseline_run_id": {
+          "format": "uuid",
+          "title": "Baseline Run Id",
+          "type": "string"
+        },
+        "candidate_run_id": {
+          "format": "uuid",
+          "title": "Candidate Run Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "baseline_run_id",
+        "candidate_run_id",
+        "created_at"
+      ],
+      "title": "ExportComparisonHeader",
+      "type": "object"
+    },
+    "FindingKind": {
+      "description": "Direction of score change between baseline and candidate run.",
+      "enum": [
+        "regressed",
+        "improved",
+        "unchanged"
+      ],
+      "title": "FindingKind",
+      "type": "string"
+    },
+    "RationaleClusterDTO": {
+      "description": "Secondary failure cluster derived from TF-IDF + KMeans on review rationales.",
+      "properties": {
+        "cluster_id": {
+          "title": "Cluster Id",
+          "type": "integer"
+        },
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        },
+        "sample_rationales": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sample Rationales",
+          "type": "array"
+        },
+        "top_terms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Top Terms",
+          "type": "array"
+        }
+      },
+      "required": [
+        "cluster_id",
+        "top_terms",
+        "count",
+        "sample_rationales"
+      ],
+      "title": "RationaleClusterDTO",
+      "type": "object"
+    },
+    "TagClusterDTO": {
+      "description": "Primary failure cluster grouped by taxonomy error tag.",
+      "properties": {
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        },
+        "tag_key": {
+          "title": "Tag Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tag_key",
+        "count"
+      ],
+      "title": "TagClusterDTO",
+      "type": "object"
+    }
+  },
+  "description": "Complete JSON export contract for `GET /api/v1/comparisons/{id}/export?format=json`.",
+  "properties": {
+    "comparison": {
+      "$ref": "#/$defs/ExportComparisonHeader"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/ComparisonFindingDTO"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "summary": {
+      "$ref": "#/$defs/ComparisonSummaryPayload"
+    }
+  },
+  "required": [
+    "comparison",
+    "summary",
+    "findings"
+  ],
+  "title": "ComparisonExportPayload",
+  "type": "object"
+}

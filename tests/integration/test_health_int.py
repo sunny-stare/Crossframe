@@ -52,7 +52,7 @@ async def test_alembic_baseline_and_health_ready() -> None:
                 version_row = (
                     await session.execute(text("SELECT version_num FROM alembic_version"))
                 ).scalar_one()
-                assert version_row == "0005"
+                assert version_row == "0006"
                 tables = (
                     (
                         await session.execute(
@@ -67,8 +67,11 @@ async def test_alembic_baseline_and_health_ready() -> None:
                 )
                 expected_tables = {
                     "alembic_version",
+                    "audit_log",
                     "benchmarks",
                     "benchmark_versions",
+                    "comparison_findings",
+                    "comparisons",
                     "error_tags",
                     "evaluations",
                     "model_configs",
