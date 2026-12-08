@@ -42,6 +42,7 @@ class Settings(BaseSettings):
     )
     log_level: str = Field(default="INFO")
     environment: Environment = Field(default=Environment.LOCAL)
+    demo_read_only: bool = Field(default=False)
     evalbench_api_key: SecretStr | None = Field(default=None)
     model_a_base_url: str | None = Field(default=None)
     model_a_api_key: SecretStr | None = Field(default=None)

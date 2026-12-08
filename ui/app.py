@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+
 import streamlit as st
 
 
@@ -13,6 +15,8 @@ def main() -> None:
     )
     st.title("Crossframe")
     st.caption("Multimodal Evaluation & Regression Workbench")
+    if os.environ.get("DEMO_READ_ONLY", "").lower() == "true":
+        st.info("Read-only demo mode is active: mutating actions return HTTP 403.")
     st.markdown(
         "Use the sidebar pages to inspect human review items (`Review Queue`), explore runs "
         "(`Run Explorer`), compare baseline vs candidate runs (`Compare`), and monitor "
