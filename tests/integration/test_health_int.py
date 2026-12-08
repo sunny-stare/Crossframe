@@ -52,7 +52,7 @@ async def test_alembic_baseline_and_health_ready() -> None:
                 version_row = (
                     await session.execute(text("SELECT version_num FROM alembic_version"))
                 ).scalar_one()
-                assert version_row == "0001"
+                assert version_row == "0005"
                 tables = (
                     (
                         await session.execute(
@@ -65,6 +65,22 @@ async def test_alembic_baseline_and_health_ready() -> None:
                     .scalars()
                     .all()
                 )
-                assert tables == ["alembic_version"]
+                expected_tables = {
+                    "alembic_version",
+                    "benchmarks",
+                    "benchmark_versions",
+                    "error_tags",
+                    "evaluations",
+                    "model_configs",
+                    "review_error_tags",
+                    "reviewers",
+                    "reviews",
+                    "rubric_dimensions",
+                    "run_results",
+                    "runs",
+                    "test_case_assets",
+                    "test_cases",
+                }
+                assert expected_tables.issubset(set(tables))
         finally:
             await db.dispose()
