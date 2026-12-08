@@ -12,15 +12,16 @@ read ahead or build ahead.
 
 Status legend: ⬜ not started · 🟨 in progress · ✅ done
 
-| # | Milestone | Status | Depends on |
+| # | Milestone / Phase | Status | Depends on |
 |---|---|---|---|
 | M1 | Foundation: scaffold, DB, CI, health | ✅ | — |
 | M2 | Benchmark registry: schema, import, freeze | ✅ | M1 |
 | M3 | Model adapters & run engine | ✅ | M2 |
 | M4 | Automated scoring & aggregate metrics | ✅ | M3 |
 | M5 | Human review workflow & agreement | ✅ | M4 |
-| M6 | Comparison, regression, dashboard, export | ⬜ | M5 |
-| M7 | Evidence release: ≥100 cases, ≥2 models, report | ⬜ | M6 (case authoring runs in parallel from M2) |
+| Phase A | Crossframe branding, GitHub remote & CI baseline | 🟨 | M5 |
+| Phase B | Comparison, regression, dashboard, export | ⬜ | Phase A |
+| Phase C | Evidence release & 12/12 production checklist | ⬜ | Phase B (case authoring runs in parallel) |
 
 ---
 
@@ -157,52 +158,88 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 
 ---
 
-## M6 — Comparison, regression, dashboard, export
+## Phase A — Crossframe Branding, GitHub Sync & CI Baseline
 
-**Goal:** compare runs with traceable evidence and export reports.
+**Goal:** sync verified M1–M5 work to `https://github.com/sunny-stare/Crossframe` and verify CI gates on `main`.
 
 **Scope**
-- Tables + migration: `comparisons`, `comparison_findings`, `audit_log`
-- `ComparisonService`: paired join on `test_case_id`, per-dimension deltas, regressed/improved labels, McNemar / Wilcoxon with n shown,
-  human-vs-auto disagreement analysis, failure clusters (tag-based; TF-IDF+KMeans on rationales as secondary)
+- Rebrand display title/URLs to `Crossframe` in `README.md` and `ui/app.py` (keep `evalbench` Python package slug unchanged)
+- Host steps (human): `gh auth login`, `git remote add origin https://github.com/sunny-stare/Crossframe.git`, push `main` + `feat/m5-human-review`, open PR, confirm CI (`quality`, `integration`, `security`, `docker`), enable branch protection on `main`
+- Run `make test-int` + `make up` once Docker Desktop is available on host
+
+**Acceptance criteria**
+- `make check`, `make e2e`, `make audit` green locally
+- Remote CI jobs (`quality`, `integration`, `security`, `docker`) green on GitHub
+- `main` protected against direct pushes
+
+---
+
+## Phase B — Comparison, regression, dashboard, export
+
+**Goal:** compare runs with traceable evidence and export reports. (Start in a dedicated session on branch `feat/phase-b-comparison-export`; note initial WIP migration `0006` draft is stashed on `stash@{0}` if needed.)
+
+**Scope**
+- Tables + migration (`0006`): `comparisons`, `comparison_findings`, `audit_log`
+- `ComparisonService`: paired join on `test_case_id`, per-dimension deltas, regressed/improved labels, McNemar / Wilcoxon with `n` shown, human-vs-auto disagreement analysis, failure clusters (tag-based; TF-IDF+KMeans on rationales as secondary)
 - Endpoints: `POST /comparisons`, `GET /comparisons/{id}`, `/findings`
-- `ExportService` + endpoints: JSON and CSV for runs and comparisons (shapes in ARCHITECTURE §6.1), streamed
+- `ExportService` + endpoints: JSON and CSV for runs and comparisons (shapes in `ARCHITECTURE.md` §6.1), streamed
+- Contract tests: `tests/contract/test_openapi_snapshot.py` + export JSON schema validation
 - Streamlit pages `2_Run_Explorer.py`, `3_Compare.py` (drill-down from a metric to the underlying case, prompt, output, review)
-- Regression suite: a command that compares a candidate run to a baseline and exits non-zero if configured thresholds are breached
+- Regression suite: CLI command comparing candidate run to baseline and exiting non-zero if configured thresholds are breached
 
 **Acceptance criteria**
 - Comparing runs from different benchmark versions → 422
 - Exports validate against committed JSON schemas; CSV round-trips in a test
 - Every dashboard number links to (or can be reproduced from) the rows behind it
 - Unit tests for paired statistics and delta labelling on fixtures with known answers
+- `make check` green (and `make test-int` when Docker available)
 
 **Out of scope:** new evaluators; deployment.
 
 ---
 
-## M7 — Evidence release
+## Phase C — Evidence release & 12/12 production checklist
 
-**Goal:** a credible, reproducible v1 you can show and defend. (Case authoring runs in parallel from M2 — don't leave it all to the end.)
+**Goal:** credible, reproducible v1 (`Crossframe`) achieving 12/12 on the repository quality checklist. (Start in a dedicated session on branch `feat/phase-c-evidence-release`.)
 
 **Scope**
-- Test set ≥ **100 carefully authored cases** meeting the inclusion criteria; frozen as `1.0.0`
+- Test set ≥ **100 carefully authored cases** meeting `docs/test-set-design.md` inclusion criteria; frozen as `1.0.0`
 - Register the second `model_config` (ADR-005; no new adapter code needed); run the **same frozen benchmark** on ≥ 2 model versions/providers
 - Human-review a defined subset (target ≥ 30 results) **doubly-reviewed** to compute agreement
 - `scripts/build_report.py` generates `docs/results/` (all cases included, errors counted, no cherry-picking)
-- Publish: architecture diagram, OpenAPI docs, reproducible run instructions, screenshots, limitations section, sample exports
+- Publish: `docs/diagrams/architecture.png`, OpenAPI docs, reproducible run instructions, `docs/images/*.png` screenshots + 2-min demo GIF/video, `docs/failure-cases.md` limitations section, sample exports
 - Implement `DEMO_READ_ONLY` (mutating endpoints → 403, with tests) and seed the demo DB from committed exports
-- Deploy the demo per `DEVELOPMENT.md` §7 (VPS + Caddy + GitHub Actions); tag `v1.0.0`; record the steps that actually worked in README
-- Complete the **Showcase checklist** (`DEVELOPMENT.md` §8): README, 2-min video/GIF, diagrams, screenshots, release notes, repo topics, social preview
-- Optionally add OpenTelemetry/Langfuse tracing **only now**
+- Deploy the demo per `DEVELOPMENT.md` §7 (VPS + Caddy + GitHub Actions); tag `v1.0.0`; record exact steps in `README.md`
+- Complete the **12-item Repository Quality Checklist**:
+  1. Professional `README.md` with clear problem statement
+  2. Architecture diagram (`docs/diagrams/architecture.png`)
+  3. Reproducible installation instructions
+  4. Sample dataset & evaluation methodology
+  5. Actual experiment results & raw outputs (`docs/results/`)
+  6. Screenshots or demonstration GIF (`docs/images/`)
+  7. Automated unit & integration tests
+  8. GitHub Actions CI pipeline
+  9. Limitations & known failure modes (`docs/failure-cases.md`)
+  10. `.env.example` & proper secret handling
+  11. Meaningful commit history
+  12. License & dataset attribution
 
 **Acceptance criteria**
-- Fresh clone → `make up` → import → run (fake adapter) works by following README only (verified in a clean Codespace)
-- Live demo URL reachable over HTTPS; write endpoints refuse in demo mode (test + manual check)
-- Report includes: per-dimension pass rate, κ/α with subset size, evaluator disagreement, p50/p95 latency,
-  token/API cost, failure-category frequency, and the two-model comparison
-- Every number in README/report is traceable to a script + run IDs
+- Fresh clone → `make up` → import → run (fake adapter) works by following `README.md` only
+- Live demo URL reachable over HTTPS; write endpoints refuse (`403`) in `DEMO_READ_ONLY` mode (test + manual check)
+- Report includes: per-dimension pass rate, κ/α with subset size, evaluator disagreement, p50/p95 latency, token/API cost, failure-category frequency, and two-model comparison
+- Every number in `README.md`/report is traceable to a script + run IDs
 - Limitations section names: test-set size/bias, judge limits, rater count, non-determinism
-- Resume bullets in the build plan updated **only** with these generated values
+- All 12/12 Repository Quality Checklist items verified
+
+---
+
+## Multi-Session Handoff Prompts
+
+- **Start Phase B session:**
+  > `Read AGENTS.md, ARCHITECTURE.md, and PLAN.md. Implement Phase B (Comparison, regression, dashboard, export) on a fresh branch from feat/m5-human-review (or check stash@{0} for initial schema/migration 0006 draft). Follow AGENTS.md rules, run make check + make e2e + make audit, auto-tick PLAN.md, and report verified vs external-pending checks.`
+- **Start Phase C session:**
+  > `Read AGENTS.md, ARCHITECTURE.md, and PLAN.md. Implement Phase C (Evidence release & 12/12 production checklist) on a fresh branch from Phase B. Follow AGENTS.md rules, run make check + make e2e + make audit, auto-tick PLAN.md, and report checklist status.`
 
 ---
 
