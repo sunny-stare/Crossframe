@@ -74,7 +74,7 @@ async def test_import_freeze_read_and_db_trigger_immutability(tmp_path: Path) ->
 
         db = DatabaseManager(async_url)
         try:
-            with pytest.raises(DBAPIError, match="immutable"):
+            with pytest.raises(DBAPIError, match="frozen benchmark_version"):
                 async with db.session() as session, session.begin():
                     await session.execute(
                         text(
@@ -82,7 +82,7 @@ async def test_import_freeze_read_and_db_trigger_immutability(tmp_path: Path) ->
                             "WHERE case_key = 'demo-001'"
                         )
                     )
-            with pytest.raises(DBAPIError, match="immutable"):
+            with pytest.raises(DBAPIError, match="frozen benchmark_version"):
                 async with db.session() as session, session.begin():
                     await session.execute(
                         text("DELETE FROM rubric_dimensions WHERE key = 'safety'")
