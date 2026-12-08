@@ -174,7 +174,7 @@ def upgrade() -> None:
         ),
     )
 
-    op.execute(
+    for statement in (
         """
         CREATE OR REPLACE FUNCTION prevent_frozen_benchmark_version_mutation()
         RETURNS TRIGGER AS $$
@@ -188,13 +188,15 @@ def upgrade() -> None:
             END IF;
             RETURN NEW;
         END;
-        $$ LANGUAGE plpgsql;
-
+        $$ LANGUAGE plpgsql
+        """,
+        """
         CREATE TRIGGER trg_benchmark_versions_immutable
         BEFORE UPDATE OR DELETE ON benchmark_versions
         FOR EACH ROW
-        EXECUTE FUNCTION prevent_frozen_benchmark_version_mutation();
-
+        EXECUTE FUNCTION prevent_frozen_benchmark_version_mutation()
+        """,
+        """
         CREATE OR REPLACE FUNCTION prevent_frozen_version_child_mutation()
         RETURNS TRIGGER AS $$
         DECLARE
@@ -223,18 +225,21 @@ def upgrade() -> None:
             END IF;
             RETURN NEW;
         END;
-        $$ LANGUAGE plpgsql;
-
+        $$ LANGUAGE plpgsql
+        """,
+        """
         CREATE TRIGGER trg_test_cases_frozen_immutable
         BEFORE INSERT OR UPDATE OR DELETE ON test_cases
         FOR EACH ROW
-        EXECUTE FUNCTION prevent_frozen_version_child_mutation();
-
+        EXECUTE FUNCTION prevent_frozen_version_child_mutation()
+        """,
+        """
         CREATE TRIGGER trg_rubric_dimensions_frozen_immutable
         BEFORE INSERT OR UPDATE OR DELETE ON rubric_dimensions
         FOR EACH ROW
-        EXECUTE FUNCTION prevent_frozen_version_child_mutation();
-
+        EXECUTE FUNCTION prevent_frozen_version_child_mutation()
+        """,
+        """
         CREATE OR REPLACE FUNCTION prevent_frozen_asset_mutation()
         RETURNS TRIGGER AS $$
         DECLARE
@@ -259,29 +264,30 @@ def upgrade() -> None:
             END IF;
             RETURN NEW;
         END;
-        $$ LANGUAGE plpgsql;
-
+        $$ LANGUAGE plpgsql
+        """,
+        """
         CREATE TRIGGER trg_test_case_assets_frozen_immutable
         BEFORE INSERT OR UPDATE OR DELETE ON test_case_assets
         FOR EACH ROW
-        EXECUTE FUNCTION prevent_frozen_asset_mutation();
-        """
-    )
+        EXECUTE FUNCTION prevent_frozen_asset_mutation()
+        """,
+    ):
+        op.execute(statement)
 
 
 def downgrade() -> None:
     """Drop triggers, functions, benchmark registry tables, and enum types."""
-    op.execute(
-        """
-        DROP TRIGGER IF EXISTS trg_test_case_assets_frozen_immutable ON test_case_assets;
-        DROP FUNCTION IF EXISTS prevent_frozen_asset_mutation();
-        DROP TRIGGER IF EXISTS trg_rubric_dimensions_frozen_immutable ON rubric_dimensions;
-        DROP TRIGGER IF EXISTS trg_test_cases_frozen_immutable ON test_cases;
-        DROP FUNCTION IF EXISTS prevent_frozen_version_child_mutation();
-        DROP TRIGGER IF EXISTS trg_benchmark_versions_immutable ON benchmark_versions;
-        DROP FUNCTION IF EXISTS prevent_frozen_benchmark_version_mutation();
-        """
-    )
+    for statement in (
+        "DROP TRIGGER IF EXISTS trg_test_case_assets_frozen_immutable ON test_case_assets",
+        "DROP FUNCTION IF EXISTS prevent_frozen_asset_mutation()",
+        "DROP TRIGGER IF EXISTS trg_rubric_dimensions_frozen_immutable ON rubric_dimensions",
+        "DROP TRIGGER IF EXISTS trg_test_cases_frozen_immutable ON test_cases",
+        "DROP FUNCTION IF EXISTS prevent_frozen_version_child_mutation()",
+        "DROP TRIGGER IF EXISTS trg_benchmark_versions_immutable ON benchmark_versions",
+        "DROP FUNCTION IF EXISTS prevent_frozen_benchmark_version_mutation()",
+    ):
+        op.execute(statement)
     op.drop_table("rubric_dimensions")
     op.drop_table("test_case_assets")
     op.drop_index("ix_test_cases_version_category", table_name="test_cases")
