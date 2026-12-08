@@ -7,7 +7,20 @@ from typing import TYPE_CHECKING
 
 import httpx
 
-from evalbench.schemas.benchmark import BenchmarkSummary, BenchmarkVersionSummary
+from evalbench.schemas.benchmark import (
+    BenchmarkSummary,
+    BenchmarkVersionSummary,
+    PaginatedTestCases,
+)
+from evalbench.schemas.comparison import (
+    ComparisonCreateRequest,
+    ComparisonDTO,
+    FindingKind,
+    PaginatedComparisons,
+    PaginatedFindings,
+)
+from evalbench.schemas.evaluation import RunSummaryResponse
+from evalbench.schemas.export import ExportFormat, RunExportPayload
 from evalbench.schemas.review import (
     AgreementReportResponse,
     ErrorTagDTO,
@@ -16,6 +29,7 @@ from evalbench.schemas.review import (
     ReviewQueueItemDTO,
     ReviewSubmitRequest,
 )
+from evalbench.schemas.run import ModelConfigDTO, PaginatedRuns
 
 if TYPE_CHECKING:
     from uuid import UUID
@@ -108,3 +122,110 @@ class WorkbenchApiClient:
         resp = httpx.get(f"{self._base_url}/api/v1/agreement", params=params, timeout=10.0)
         resp.raise_for_status()
         return AgreementReportResponse.model_validate(resp.json())
+
+    def list_runs(self, *, limit: int = 50) -> PaginatedRuns:
+        """List evaluation runs newest-first."""
+        resp = httpx.get(f"{self._base_url}/api/v1/runs", params={"limit": limit}, timeout=10.0)
+        resp.raise_for_status()
+        return PaginatedRuns.model_validate(resp.json())
+
+    def list_model_configs(self) -> tuple[ModelConfigDTO, ...]:
+        """List registered model configurations."""
+        resp = httpx.get(f"{self._base_url}/api/v1/model-configs", timeout=10.0)
+        resp.raise_for_status()
+        return tuple(ModelConfigDTO.model_validate(item) for item in resp.json())
+
+    def get_run_summary(self, run_id: UUID) -> RunSummaryResponse:
+        """Fetch aggregate run summary metrics."""
+        resp = httpx.get(f"{self._base_url}/api/v1/runs/{run_id}/summary", timeout=10.0)
+        resp.raise_for_status()
+        return RunSummaryResponse.model_validate(resp.json())
+
+    def export_run_json(self, run_id: UUID) -> RunExportPayload:
+        """Fetch structured JSON export for a run."""
+        resp = httpx.get(
+            f"{self._base_url}/api/v1/runs/{run_id}/export",
+            params={"format": ExportFormat.JSON.value},
+            timeout=30.0,
+        )
+        resp.raise_for_status()
+        return RunExportPayload.model_validate(resp.json())
+
+    def export_run_raw(self, run_id: UUID, export_format: ExportFormat) -> bytes:
+        """Download raw JSON or CSV bytes for a run export."""
+        resp = httpx.get(
+            f"{self._base_url}/api/v1/runs/{run_id}/export",
+            params={"format": export_format.value},
+            timeout=30.0,
+        )
+        resp.raise_for_status()
+        return resp.content
+
+    def list_benchmark_cases(self, version_id: UUID, *, limit: int = 200) -> PaginatedTestCases:
+        """Fetch test cases and asset metadata for a benchmark version."""
+        resp = httpx.get(
+            f"{self._base_url}/api/v1/benchmark-versions/{version_id}/cases",
+            params={"limit": limit},
+            timeout=15.0,
+        )
+        resp.raise_for_status()
+        return PaginatedTestCases.model_validate(resp.json())
+
+    def create_comparison(self, payload: ComparisonCreateRequest) -> ComparisonDTO:
+        """Create or retrieve a baseline-vs-candidate run comparison."""
+        resp = httpx.post(
+            f"{self._base_url}/api/v1/comparisons",
+            json=payload.model_dump(mode="json"),
+            headers=self._headers(),
+            timeout=30.0,
+        )
+        resp.raise_for_status()
+        return ComparisonDTO.model_validate(resp.json())
+
+    def list_comparisons(self, *, limit: int = 50) -> PaginatedComparisons:
+        """List persisted comparisons newest-first."""
+        resp = httpx.get(
+            f"{self._base_url}/api/v1/comparisons",
+            params={"limit": limit},
+            timeout=10.0,
+        )
+        resp.raise_for_status()
+        return PaginatedComparisons.model_validate(resp.json())
+
+    def get_comparison(self, comparison_id: UUID) -> ComparisonDTO:
+        """Fetch a persisted comparison summary."""
+        resp = httpx.get(f"{self._base_url}/api/v1/comparisons/{comparison_id}", timeout=10.0)
+        resp.raise_for_status()
+        return ComparisonDTO.model_validate(resp.json())
+
+    def list_comparison_findings(
+        self,
+        comparison_id: UUID,
+        *,
+        kind: FindingKind | None = None,
+        dimension_key: str | None = None,
+        limit: int = 200,
+    ) -> PaginatedFindings:
+        """List paired findings for a comparison."""
+        params: dict[str, str | int] = {"limit": limit}
+        if kind is not None:
+            params["kind"] = kind.value
+        if dimension_key is not None:
+            params["dimension_key"] = dimension_key
+        resp = httpx.get(
+            f"{self._base_url}/api/v1/comparisons/{comparison_id}/findings",
+            params=params,
+            timeout=15.0,
+        )
+        resp.raise_for_status()
+        return PaginatedFindings.model_validate(resp.json())
+
+    def export_comparison_raw(self, comparison_id: UUID, export_format: ExportFormat) -> bytes:
+        """Download raw JSON or CSV bytes for a comparison export."""
+        resp = httpx.get(
+            f"{self._base_url}/api/v1/comparisons/{comparison_id}/export",
+            params={"format": export_format.value},
+            timeout=30.0,
+        )
+        resp.raise_for_status()
+        return resp.content

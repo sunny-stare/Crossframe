@@ -1,0 +1,475 @@
+{
+  "$defs": {
+    "ExportBenchmarkInfo": {
+      "description": "Benchmark version block inside run export.",
+      "properties": {
+        "content_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Content Hash"
+        },
+        "slug": {
+          "title": "Slug",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug",
+        "version",
+        "content_hash"
+      ],
+      "title": "ExportBenchmarkInfo",
+      "type": "object"
+    },
+    "ExportDimensionPassSummary": {
+      "description": "Per-dimension pass rate split by evaluator type inside run export.",
+      "properties": {
+        "human": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human"
+        },
+        "llm_judge": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Llm Judge"
+        },
+        "n": {
+          "title": "N",
+          "type": "integer"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule"
+        }
+      },
+      "required": [
+        "n"
+      ],
+      "title": "ExportDimensionPassSummary",
+      "type": "object"
+    },
+    "ExportLatencySummary": {
+      "description": "Latency percentile block inside run export.",
+      "properties": {
+        "p50": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "P50"
+        },
+        "p95": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "P95"
+        }
+      },
+      "required": [
+        "p50",
+        "p95"
+      ],
+      "title": "ExportLatencySummary",
+      "type": "object"
+    },
+    "ExportModelInfo": {
+      "description": "Model metadata block inside run export.",
+      "properties": {
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/ModelParams"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "model_id",
+        "params"
+      ],
+      "title": "ExportModelInfo",
+      "type": "object"
+    },
+    "ExportResultRow": {
+      "description": "Per-case record inside run export.",
+      "properties": {
+        "case_key": {
+          "title": "Case Key",
+          "type": "string"
+        },
+        "prompt": {
+          "title": "Prompt",
+          "type": "string"
+        },
+        "response": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Response"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/$defs/ExportReviewItem"
+          },
+          "title": "Reviews",
+          "type": "array"
+        },
+        "scores": {
+          "items": {
+            "$ref": "#/$defs/ExportScoreItem"
+          },
+          "title": "Scores",
+          "type": "array"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_key",
+        "status",
+        "prompt",
+        "response",
+        "scores",
+        "reviews"
+      ],
+      "title": "ExportResultRow",
+      "type": "object"
+    },
+    "ExportReviewItem": {
+      "description": "Single human review entry inside a run export result.",
+      "properties": {
+        "blind": {
+          "title": "Blind",
+          "type": "boolean"
+        },
+        "error_tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Error Tags",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "reviewer_id": {
+          "format": "uuid",
+          "title": "Reviewer Id",
+          "type": "string"
+        },
+        "severity": {
+          "title": "Severity",
+          "type": "string"
+        },
+        "time_spent_seconds": {
+          "title": "Time Spent Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "reviewer_id",
+        "severity",
+        "rationale",
+        "time_spent_seconds",
+        "blind",
+        "error_tags"
+      ],
+      "title": "ExportReviewItem",
+      "type": "object"
+    },
+    "ExportRunHeader": {
+      "description": "Run provenance block inside run export.",
+      "properties": {
+        "benchmark": {
+          "$ref": "#/$defs/ExportBenchmarkInfo"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Finished At"
+        },
+        "git_sha": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Git Sha"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "model": {
+          "$ref": "#/$defs/ExportModelInfo"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Started At"
+        }
+      },
+      "required": [
+        "id",
+        "model",
+        "benchmark",
+        "git_sha",
+        "started_at",
+        "finished_at"
+      ],
+      "title": "ExportRunHeader",
+      "type": "object"
+    },
+    "ExportRunSummary": {
+      "description": "Summary block inside run export.",
+      "properties": {
+        "cases": {
+          "title": "Cases",
+          "type": "integer"
+        },
+        "cost_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Cost Usd"
+        },
+        "errors": {
+          "title": "Errors",
+          "type": "integer"
+        },
+        "latency_ms": {
+          "$ref": "#/$defs/ExportLatencySummary"
+        },
+        "pass_rate_by_dimension": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ExportDimensionPassSummary"
+          },
+          "title": "Pass Rate By Dimension",
+          "type": "object"
+        }
+      },
+      "required": [
+        "cases",
+        "errors",
+        "latency_ms",
+        "cost_usd",
+        "pass_rate_by_dimension"
+      ],
+      "title": "ExportRunSummary",
+      "type": "object"
+    },
+    "ExportScoreItem": {
+      "description": "Single score entry inside a run export result.",
+      "properties": {
+        "dimension_key": {
+          "title": "Dimension Key",
+          "type": "string"
+        },
+        "evaluator_id": {
+          "title": "Evaluator Id",
+          "type": "string"
+        },
+        "evaluator_type": {
+          "title": "Evaluator Type",
+          "type": "string"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rationale"
+        },
+        "score": {
+          "title": "Score",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "dimension_key",
+        "evaluator_type",
+        "evaluator_id",
+        "score",
+        "passed",
+        "rationale"
+      ],
+      "title": "ExportScoreItem",
+      "type": "object"
+    },
+    "ModelParams": {
+      "additionalProperties": false,
+      "description": "Non-secret inference parameters persisted with a ModelConfig.",
+      "properties": {
+        "api_key_env": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Api Key Env"
+        },
+        "base_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Url"
+        },
+        "max_tokens": {
+          "default": 512,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 1234,
+          "title": "Seed"
+        },
+        "temperature": {
+          "default": 0.0,
+          "title": "Temperature",
+          "type": "number"
+        },
+        "top_p": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Top P"
+        }
+      },
+      "title": "ModelParams",
+      "type": "object"
+    }
+  },
+  "description": "Complete JSON export contract for `GET /api/v1/runs/{id}/export?format=json`.",
+  "properties": {
+    "results": {
+      "items": {
+        "$ref": "#/$defs/ExportResultRow"
+      },
+      "title": "Results",
+      "type": "array"
+    },
+    "run": {
+      "$ref": "#/$defs/ExportRunHeader"
+    },
+    "summary": {
+      "$ref": "#/$defs/ExportRunSummary"
+    }
+  },
+  "required": [
+    "run",
+    "summary",
+    "results"
+  ],
+  "title": "RunExportPayload",
+  "type": "object"
+}

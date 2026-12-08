@@ -142,7 +142,7 @@ Paste the relevant command output summary in your final message. Never claim tes
 - Work on a branch named `feat/<phase-or-milestone>-<slug>` by default; confirm with the user before pushing directly to `main`, force-pushing, or using `--no-verify`.
 - Use Conventional Commits and reference the milestone/phase. Open PRs with the template; paste real `make check` output.
 - Confirm with the user before modifying `.github/workflows/*`, branch protection, `Dockerfile`, `docker-compose.prod.yml`, `Caddyfile`, or `LICENSE`.
-- Agents may configure git remotes, push branches, open/merge PRs, run `gh` workflows, and run production deploys when explicitly confirmed by the user after explaining covered and future steps.
+- Agents may commit, verify, change, update, test, configure git remotes, push branches, open/merge PRs, run `gh` workflows, and run production deploys (both internally and externally) once explicitly allowed by the user.
 - Never read, print or commit `.env`, `.env.prod`, SSH keys or tokens. If you see a secret, stop and tell the human to rotate it.
 - One agent per branch. Parallel agents must use separate git worktrees.
 - Keep this file under ~20 KB (some tools truncate rule files at ~24 KB); put long material in `docs/` and link it.

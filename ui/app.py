@@ -14,8 +14,9 @@ def main() -> None:
     st.title("Crossframe")
     st.caption("Multimodal Evaluation & Regression Workbench")
     st.markdown(
-        "Use the sidebar pages to inspect prioritized human review items (`Review Queue`) "
-        "and inter-rater agreement metrics (`Agreement`)."
+        "Use the sidebar pages to inspect human review items (`Review Queue`), explore runs "
+        "(`Run Explorer`), compare baseline vs candidate runs (`Compare`), and monitor "
+        "inter-rater agreement (`Agreement`)."
     )
 
 
