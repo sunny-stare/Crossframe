@@ -142,8 +142,9 @@ Paste the relevant command output summary in your final message. Never claim tes
 - Work on a branch named `feat/m<n>-<slug>`; **never commit or push directly to `main`**, never force-push, never `--no-verify`.
 - Use Conventional Commits and reference the milestone. Open PRs with the template; paste real `make check` output.
 - **Do not modify** `.github/workflows/*`, branch protection, `Dockerfile`, `docker-compose.prod.yml`, `Caddyfile` or `LICENSE` unless the current milestone explicitly says to; if you must, explain why in the PR.
+- Agents may configure git remotes, push branches, open/merge PRs, and run `gh` workflows when explicitly approved by the user after explaining the covered steps and future steps; never force-push or use `--no-verify`.
 - Never read, print or commit `.env`, `.env.prod`, SSH keys or tokens. If you see a secret, stop and tell the human to rotate it.
-- Do not run deploys, `gh repo` admin commands or anything that touches production/GitHub settings; those are human-run steps in `DEVELOPMENT.md`.
+- Do not run production deploys without explicit user approval after explaining covered and future steps.
 - One agent per branch. Parallel agents must use separate git worktrees.
 - Keep this file under ~20 KB (some tools truncate rule files at ~24 KB); put long material in `docs/` and link it.
 - Setup, IDE notes and the showcase checklist live in `DEVELOPMENT.md` — consult it before changing tooling.
