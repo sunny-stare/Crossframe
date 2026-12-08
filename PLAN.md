@@ -19,7 +19,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 | M3 | Model adapters & run engine | ✅ | M2 |
 | M4 | Automated scoring & aggregate metrics | ✅ | M3 |
 | M5 | Human review workflow & agreement | ✅ | M4 |
-| Phase A | Crossframe branding, GitHub remote & CI baseline | 🟨 | M5 |
+| Phase A | Crossframe branding, GitHub remote & CI baseline | ✅ | M5 |
 | Phase B | Comparison, regression, dashboard, export | ⬜ | Phase A |
 | Phase C | Evidence release & 12/12 production checklist | ⬜ | Phase B (case authoring runs in parallel) |
 
@@ -33,7 +33,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - [x] Define success metrics you will report (see §Evidence in M7) and the 6 rubric dimensions with 0–4 scoring guides.
 - [x] Draft the error taxonomy (`docs/error-taxonomy.md`, ~10–15 tags, e.g. `hallucinated_object`,
       `ocr_misread`, `ignored_constraint`, `unsafe_compliance`, `over_refusal`, `inconsistent_with_image`).
-- [ ] **Repo & GitHub setup** — follow `DEVELOPMENT.md` §2–§3 (scaffold files already exist; create the GitHub repo, enable security features, protect `main` after first CI run).
+- [x] **Repo & GitHub setup** — follow `DEVELOPMENT.md` §2–§3 (`sunny-stare/Crossframe`, CI green across `quality`, `integration`, `security`, `docker`).
 - [ ] Choose the exact two models for ADR-005 (decided: hosted frontier VLM + open-weight VLM, one OpenAI-compatible adapter). Verify current model IDs/prices that day; record estimated total API cost.
 
 ---
@@ -237,7 +237,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 ## Multi-Session Handoff Prompts
 
 - **Start Phase B session:**
-  > `Read AGENTS.md, ARCHITECTURE.md, and PLAN.md. Implement Phase B (Comparison, regression, dashboard, export) on a fresh branch from feat/m5-human-review (or check stash@{0} for initial schema/migration 0006 draft). Follow AGENTS.md rules, run make check + make e2e + make audit, auto-tick PLAN.md, and report verified vs external-pending checks.`
+  > `Read AGENTS.md, ARCHITECTURE.md, and PLAN.md. Implement Phase B (Comparison, regression, dashboard, export) on a fresh branch from main (or check stash@{0} for initial schema/migration 0006 draft). Follow AGENTS.md rules, run make check + make e2e + make audit, auto-tick PLAN.md, and report verified vs external-pending checks.`
 - **Start Phase C session:**
   > `Read AGENTS.md, ARCHITECTURE.md, and PLAN.md. Implement Phase C (Evidence release & 12/12 production checklist) on a fresh branch from Phase B. Follow AGENTS.md rules, run make check + make e2e + make audit, auto-tick PLAN.md, and report checklist status.`
 
@@ -257,3 +257,4 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - `2026-12-07 · M3 (auto sign-off override) · FakeAdapter + OpenAICompatibleAdapter, ADR-005, tenacity/cost/rate-limit/redact/resume engine, migration 0003, RunService/Repo, /model-configs + /runs API, CLI run, configs/fake_demo.yaml · make check (57 passed, 87.76%+ cov) + make e2e (1 passed) + make audit + alembic --sql passed; make test-int external-pending (Docker) · advancing to M4 on feat/m4-scoring-metrics`
 - `2026-12-07 · M4 (auto sign-off override) · migration 0004 (evaluations), rule+llm_judge evaluators + prompts/judge_v1.txt, pure metrics (100% cov), ScoringService/EvaluationRepo, /score + /summary API, reference fixtures · make check (66 passed, 87.53% cov) + make e2e (1 passed) + make audit + alembic --sql (0001..0004) passed; make test-int external-pending (Docker) · advancing to M5 on feat/m5-human-review`
 - `2026-12-07 · M5 (auto sign-off override) · migration 0005 (reviewers/reviews/error_tags + 12 seeded tags), kappa/alpha metrics, ReviewService/Repo, /review-queue + /reviews + /agreement + /assets API, Streamlit pages 1 & 4 · make check (71 passed, 88.08% cov) + make e2e (1 passed) + make audit + alembic --sql (0001..0005) passed; make test-int & UI smoke screenshot external-pending · advancing to M6 on feat/m6-comparison-export`
+- `2026-12-08 · Phase A · Crossframe branding, multi-session phases in PLAN.md, AGENTS.md §11 update, fixed Alembic async loop in migrations/env.py + multi-stmt DDL in 0002 + integration assertions (PR #7) · CI run 48120808974: quality (24s), security (18s), integration/make test-int (45s), docker (1m25s) ALL PASSED + local make check (71 passed, 88.08% cov) · ready for Phase B`
