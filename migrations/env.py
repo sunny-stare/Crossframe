@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from concurrent.futures import ThreadPoolExecutor
 from logging.config import fileConfig
 
 from alembic import context
@@ -67,8 +68,14 @@ async def run_async_migrations() -> None:
 
 
 def run_migrations_online() -> None:
-    """Run migrations in 'online' mode via asyncio."""
-    asyncio.run(run_async_migrations())
+    """Run migrations in 'online' mode via asyncio (safe inside running loops)."""
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        asyncio.run(run_async_migrations())
+    else:
+        with ThreadPoolExecutor(max_workers=1) as pool_exec:
+            pool_exec.submit(asyncio.run, run_async_migrations()).result()
 
 
 if context.is_offline_mode():
