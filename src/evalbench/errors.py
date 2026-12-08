@@ -61,3 +61,11 @@ class UnauthorizedError(EvalBenchError):
     code = "unauthorized"
     title = "Unauthorized"
     status_code = 401
+
+
+class ForbiddenError(EvalBenchError):
+    """Raised when an operation is blocked by server policy (e.g. DEMO_READ_ONLY)."""
+
+    code = "forbidden"
+    title = "Forbidden"
+    status_code = 403
