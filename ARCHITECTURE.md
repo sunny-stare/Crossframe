@@ -421,16 +421,16 @@ document the exact steps in README only after they have been executed once.
 | ADR-002 | Human review is ground truth; LLM judge is auxiliary and separately reported | accepted |
 | ADR-003 | Frozen benchmark versions are immutable | accepted |
 | ADR-004 | Streamlit UI over React for v1 | accepted |
-| ADR-005 | Two model configs through **one OpenAI-compatible adapter**: (A) hosted frontier VLM, (B) open-weight VLM via Hugging Face Inference Providers or local Ollama/vLLM. Exact model IDs/prices recorded at M3 | accepted (IDs pending M3) |
+| ADR-005 | Two model configs through **one OpenAI-compatible adapter**: (A) hosted frontier VLM, (B) open-weight VLM via Hugging Face Inference Providers or local Ollama/vLLM. | accepted |
 | ADR-006 | Demo hosting: single VPS + Docker Compose + Caddy; deploy via GitHub Actions + GHCR | accepted |
 | ADR-007 | Public demo is **read-only** (`DEMO_READ_ONLY`), serves pre-computed runs | accepted |
 
 ## 15. Delivery architecture (repo, CI/CD, demo)
 
-Full runbook: `DEVELOPMENT.md`. Scaffold files already in the repo (verified in M1, not rewritten):
+Core repository tooling and deployment manifests:
 `pyproject.toml`, `uv.lock`, `Makefile`, `.pre-commit-config.yaml`, `.vscode/`, `.devcontainer/`, `Dockerfile`,
 `docker-compose.yml`, `docker-compose.prod.yml`, `Caddyfile`, `.github/workflows/{ci,release,deploy}.yml`,
-`.github/dependabot.yml`, PR/issue templates, `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `README.md` (skeleton).
+`.github/dependabot.yml`, PR/issue templates, `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `README.md`.
 
 ```
  dev laptop / Codespace ──push──► GitHub (PR) ──► Actions CI: quality → integration → security → docker build
@@ -448,6 +448,6 @@ Full runbook: `DEVELOPMENT.md`. Scaffold files already in the repo (verified in 
 - **Versioning:** SemVer tags; image tags = version; DB migrations run on deploy and must be backward compatible with the previous image for one release.
 - **Quality gates (required checks on `main`):** `quality`, `integration`, `security`, `docker`.
 - **Supply chain:** `uv.lock` committed and installed with `--frozen`; Dependabot weekly; `pip-audit` and `gitleaks` in CI; GitHub secret-scanning push protection; non-root container user.
-- **Demo mode:** `DEMO_READ_ONLY=true` makes mutating endpoints return 403 (implemented in the final milestone, with tests).
+- **Demo mode:** `DEMO_READ_ONLY=true` makes mutating endpoints return 403 (covered by unit tests).
 - **Demo data:** the demo database is seeded from committed benchmark + exported run results; no live model calls.
 - **Observability on the demo:** structured JSON logs to stdout (Docker log rotation configured); `/health/live` and `/health/ready`; add an uptime check (e.g., a free external monitor) after deploy.
