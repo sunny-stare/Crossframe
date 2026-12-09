@@ -1,10 +1,10 @@
-name: Milestone task
-description: A scoped task from PLAN.md
-labels: [milestone]
+name: Feature or bug task
+description: Scoped engineering task
+labels: [enhancement]
 body:
   - type: input
-    id: milestone
-    attributes: { label: Milestone, placeholder: M3 }
+    id: area
+    attributes: { label: Component, placeholder: api / engine / metrics / ui }
     validations: { required: true }
   - type: textarea
     id: criteria

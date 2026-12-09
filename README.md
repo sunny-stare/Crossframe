@@ -39,7 +39,7 @@ Short list linking `docs/adr/`.
 Be specific and honest. Link `docs/failure-cases.md` (if present).
 
 ## Project docs
-`ARCHITECTURE.md` · `PLAN.md` · `AGENTS.md` · `DEVELOPMENT.md` · `CONTRIBUTING.md`
+`ARCHITECTURE.md` · `CONTRIBUTING.md`
 
 ## License
 MIT

@@ -26,3 +26,8 @@ repos:
         language: system
         pass_filenames: false
         types: [python]
+      - id: block-scratch-files
+        name: block internal scratch/agent docs
+        entry: 'uv run python -c "import sys; bad=[p for p in sys.argv[1:] if p.split(\"/\")[-1] in {\"AGENTS.md\",\"CLAUDE.md\",\"GEMINI.md\",\"PLAN.md\",\"DEVELOPMENT.md\",\"TASKS.md\",\".cursorrules\"} or p.startswith((\".antigravity/\",\".gemini/\"))]; sys.exit(\"Blocked internal file(s) \" + \", \".join(bad) if bad else 0)"'
+        language: system
+        pass_filenames: true

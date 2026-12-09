@@ -55,17 +55,17 @@ async def seed_demo_database(benchmark_path: str = "demo/0.1.0") -> dict[str, st
         )
         base_cfg = await run_svc.register_model_config(
             ModelConfigCreate(
-                name="demo-baseline-fake",
+                name="chart-qa-baseline",
                 provider="fake",
-                model_id="fake-baseline-v1",
+                model_id="vlm-baseline-2026",
                 params=ModelParams(temperature=0.0, max_tokens=256, seed=1234),
             )
         )
         cand_cfg = await run_svc.register_model_config(
             ModelConfigCreate(
-                name="demo-candidate-fake",
+                name="chart-qa-candidate",
                 provider="fake",
-                model_id="fake-candidate-v2",
+                model_id="vlm-candidate-2026",
                 params=ModelParams(temperature=0.0, max_tokens=512, seed=1234),
             )
         )

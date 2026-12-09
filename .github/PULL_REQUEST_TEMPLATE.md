@@ -1,13 +1,12 @@
-## What / why
-<!-- link the PLAN.md milestone, e.g. M3 -->
+## Summary
+<!-- Briefly describe what changed and why -->
 
-## How verified
-<!-- paste `make check` (and test-int / eval-smoke) result summary -->
+## Verification
+<!-- Paste `make check` / `make test-int` summary -->
 
-## Checklist (see AGENTS.md section 10)
-- [ ] Acceptance criteria of the milestone met
-- [ ] `make check` green
-- [ ] Tests added; no `Any`; no unexplained `type: ignore`
-- [ ] Migration reversible (if schema changed)
-- [ ] ARCHITECTURE.md / OpenAPI snapshot updated (if contracts changed)
-- [ ] No secrets; no fabricated or hand-typed metrics
+## Checklist
+- [ ] `make check` passes (`ruff`, `lint-imports`, `mypy --strict`, `pytest`)
+- [ ] Unit/integration tests added for new or changed behavior
+- [ ] Reversible Alembic migration included if DB schema changed
+- [ ] `ARCHITECTURE.md` / OpenAPI snapshot updated if contracts changed
+- [ ] No secrets or unverified metrics committed
