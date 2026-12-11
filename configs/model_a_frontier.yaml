@@ -1,0 +1,16 @@
+benchmark_path: chart-table-qa/1.0.0
+freeze_if_draft: true
+model:
+  name: frontier-vlm-gpt4o-mini
+  provider: openai_compat
+  model_id: gpt-4o-mini
+  base_url: https://api.openai.com/v1
+  api_key_env: MODEL_A_API_KEY
+  temperature: 0.0
+  max_tokens: 512
+  seed: 1234
+  price_input_per_mtok: "0.15"
+  price_output_per_mtok: "0.60"
+concurrency: 4
+timeout_s: 30.0
+seed: 1234
