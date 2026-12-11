@@ -1,6 +1,6 @@
 [project]
 name = "multimodal-eval-workbench"
-version = "0.1.0"
+version = "1.0.0"
 description = "Versioned multimodal benchmarks, reproducible runs, human review and regression reports."
 readme = "README.md"
 requires-python = ">=3.12"
