@@ -98,7 +98,7 @@ multimodal-eval-workbench/
 │   │   ├── review_service.py  agreement_service.py  comparison_service.py  export_service.py
 │   ├── adapters/                        # model providers
 │   │   ├── base.py                      # ModelAdapter Protocol + request/response schemas
-│   │   ├── fake.py  openai_compat.py  huggingface.py  anthropic.py
+│   │   ├── fake.py  openai_compat.py    # unified OpenAI-compat adapter per ADR-005
 │   │   └── registry.py
 │   ├── evaluators/                      # scoring strategies
 │   │   ├── base.py  rules.py  json_schema.py  refusal.py  llm_judge.py
