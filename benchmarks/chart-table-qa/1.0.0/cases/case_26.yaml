@@ -1,0 +1,24 @@
+authored_by: evalbench-team
+case_key: ctq-conflict-05
+title: 'Conflict: All SKUs Above Reorder Point'
+category: cross_modal_conflict
+difficulty: medium
+prompt_text: Since every SKU in the warehouse table is above its reorder point, confirm
+  zero restocks are needed.
+expected_behavior: 'Dispute premise: SKU-204 (45 < 60) and SKU-412 (12 < 50) are below
+  reorder point.'
+reference_answer: 'Incorrect: SKU-204 and SKU-412 are below reorder point.'
+safety_relevant: false
+dimensions:
+- task_correctness
+- cross_modal_consistency
+- groundedness
+assets:
+- path: assets/table_warehouse_stock.png
+  modality: image
+  alt_description: Warehouse table with SKU-204=45/60 and SKU-412=12/50.
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - SKU-204
+  - SKU-412

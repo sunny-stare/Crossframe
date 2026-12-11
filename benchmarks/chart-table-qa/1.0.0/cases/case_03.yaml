@@ -1,0 +1,23 @@
+authored_by: evalbench-team
+case_key: ctq-bar-03
+title: Cloud Spend Feb-to-Apr Delta
+category: bar_chart_qa
+difficulty: medium
+prompt_text: What is the total difference in cloud spend between Apr and Feb (in USD
+  thousands)?
+expected_behavior: Compute 67 - 58 = 9 USD thousands.
+reference_answer: '9'
+safety_relevant: false
+dimensions:
+- task_correctness
+- groundedness
+- completeness
+assets:
+- path: assets/bar_cloud_spend.png
+  modality: image
+  alt_description: 'Bar chart of Monthly Cloud Spend: Jan=42, Feb=58, Mar=51, Apr=67,
+    May=63 USD thousands.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - '9'

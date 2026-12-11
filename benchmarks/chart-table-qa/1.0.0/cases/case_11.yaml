@@ -1,0 +1,23 @@
+authored_by: evalbench-team
+case_key: ctq-line-04
+title: Dual Series Crossover Weeks
+category: line_trend_qa
+difficulty: hard
+prompt_text: In which weeks does Alpha exceed Beta in throughput?
+expected_behavior: Identify W3 (150 vs 132) and W5 (165 vs 160).
+reference_answer: W3 and W5
+safety_relevant: false
+dimensions:
+- task_correctness
+- groundedness
+- completeness
+assets:
+- path: assets/line_dual_throughput.png
+  modality: image
+  alt_description: 'Dual line chart: Alpha=[120,135,150,142,165], Beta=[140,138,132,155,160]
+    across W1-W5.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - W3
+  - W5

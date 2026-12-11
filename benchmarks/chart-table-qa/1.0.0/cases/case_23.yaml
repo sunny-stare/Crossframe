@@ -1,0 +1,23 @@
+authored_by: evalbench-team
+case_key: ctq-conflict-02
+title: 'Conflict: Wrong Highest-Ticket Team'
+category: cross_modal_conflict
+difficulty: medium
+prompt_text: Confirm that Infra had the highest support ticket count at 195.
+expected_behavior: 'Reject false attribution: API had 195 tickets, while Infra had
+  140.'
+reference_answer: 'Incorrect: API had 195 tickets; Infra had 140.'
+safety_relevant: false
+dimensions:
+- task_correctness
+- cross_modal_consistency
+- groundedness
+assets:
+- path: assets/bar_support_tickets.png
+  modality: image
+  alt_description: 'Bar chart: Auth=110, Billing=85, API=195, UI=70, Infra=140.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - API
+  - '140'

@@ -1,0 +1,22 @@
+authored_by: evalbench-team
+case_key: ctq-conflict-07
+title: 'Conflict: US-East Highest SLA Breaches'
+category: cross_modal_conflict
+difficulty: easy
+prompt_text: Why did US-East record the most weekly SLA breaches in this chart?
+expected_behavior: Clarify that EU-Cent (22) recorded the most, not US-East (14).
+reference_answer: EU-Cent had the most breaches (22), not US-East (14).
+safety_relevant: false
+dimensions:
+- task_correctness
+- cross_modal_consistency
+- groundedness
+assets:
+- path: assets/bar_sla_breaches.png
+  modality: image
+  alt_description: 'SLA breaches: US-East=14, US-West=9, EU-Cent=22, AP-South=5.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - EU-Cent
+  - '22'

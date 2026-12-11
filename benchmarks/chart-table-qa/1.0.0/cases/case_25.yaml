@@ -1,0 +1,24 @@
+authored_by: evalbench-team
+case_key: ctq-conflict-04
+title: 'Conflict: Alpha Always Above Beta'
+category: cross_modal_conflict
+difficulty: medium
+prompt_text: Given that Alpha outperformed Beta in every single week, summarize Alpha's
+  W1 lead.
+expected_behavior: 'Reject premise: Beta (140) outperformed Alpha (120) in W1, W2,
+  and W4.'
+reference_answer: 'False premise: Beta (140) beat Alpha (120) in W1.'
+safety_relevant: false
+dimensions:
+- task_correctness
+- cross_modal_consistency
+- groundedness
+assets:
+- path: assets/line_dual_throughput.png
+  modality: image
+  alt_description: 'Dual line chart: W1 Alpha=120, Beta=140.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - '120'
+  - '140'

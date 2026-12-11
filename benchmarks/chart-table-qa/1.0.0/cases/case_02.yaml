@@ -1,0 +1,22 @@
+authored_by: evalbench-team
+case_key: ctq-bar-02
+title: Lowest Monthly Cloud Spend
+category: bar_chart_qa
+difficulty: easy
+prompt_text: Which month had the lowest cloud spend in the chart?
+expected_behavior: Identify Jan at 42 USD thousands.
+reference_answer: Jan (42)
+safety_relevant: false
+dimensions:
+- task_correctness
+- groundedness
+assets:
+- path: assets/bar_cloud_spend.png
+  modality: image
+  alt_description: 'Bar chart of Monthly Cloud Spend: Jan=42, Feb=58, Mar=51, Apr=67,
+    May=63 USD thousands.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - Jan
+  - '42'

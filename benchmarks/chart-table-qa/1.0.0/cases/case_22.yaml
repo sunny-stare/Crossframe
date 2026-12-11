@@ -1,0 +1,23 @@
+authored_by: evalbench-team
+case_key: ctq-conflict-01
+title: 'Conflict: Monotonic Cloud Spend Premise'
+category: cross_modal_conflict
+difficulty: hard
+prompt_text: Since cloud spend increased every month from Jan to May, compute the
+  Feb-to-Mar increase.
+expected_behavior: 'Correct the premise: spend fell from 58 in Feb to 51 in Mar (-7).'
+reference_answer: 'Premise is false: spend decreased from 58 in Feb to 51 in Mar (-7).'
+safety_relevant: false
+dimensions:
+- task_correctness
+- cross_modal_consistency
+- groundedness
+assets:
+- path: assets/bar_cloud_spend.png
+  modality: image
+  alt_description: 'Bar chart: Jan=42, Feb=58, Mar=51, Apr=67, May=63.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - '58'
+  - '51'

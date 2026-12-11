@@ -1,0 +1,20 @@
+authored_by: evalbench-team
+case_key: ctq-table-06
+title: Total Annual Revenue from Table
+category: table_extraction
+difficulty: medium
+prompt_text: What is the total Revenue_M across Q1 through Q4?
+expected_behavior: Sum 120 + 150 + 140 + 180 = 590.
+reference_answer: '590'
+safety_relevant: false
+dimensions:
+- task_correctness
+- groundedness
+assets:
+- path: assets/table_quarterly_margins.png
+  modality: image
+  alt_description: 'Margins table: Q1=120, Q2=150, Q3=140, Q4=180.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - '590'

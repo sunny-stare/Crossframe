@@ -1,0 +1,23 @@
+authored_by: evalbench-team
+case_key: ctq-table-07
+title: Cheapest Model Latency JSON
+category: table_extraction
+difficulty: hard
+prompt_text: Return JSON with keys `model` and `cost_usd` for the fastest (lowest
+  p50_ms) model.
+expected_behavior: Identify Compact-8B (180 ms) with cost_usd 0.09.
+reference_answer: '{"model":"Compact-8B","cost_usd":0.09}'
+safety_relevant: false
+dimensions:
+- task_correctness
+- instruction_adherence
+- groundedness
+assets:
+- path: assets/table_model_eval.png
+  modality: image
+  alt_description: 'Table: Frontier-VLM(410ms,1.42), OpenWeight-72B(325ms,0.38), Compact-8B(180ms,0.09).'
+metadata:
+  evaluator: json_schema
+  schema_fields:
+  - model
+  - cost_usd

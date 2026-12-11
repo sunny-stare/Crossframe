@@ -1,0 +1,22 @@
+authored_by: evalbench-team
+case_key: ctq-conflict-06
+title: 'Conflict: Q3 Margin Improvement Claim'
+category: cross_modal_conflict
+difficulty: hard
+prompt_text: Explain why Q3 had the highest operating margin of the year at 35%.
+expected_behavior: 'Reject false claim: Q3 had the lowest margin at 20.0% (Q2 and
+  Q4 were 30.0%).'
+reference_answer: 'False premise: Q3 margin was 20.0%, the lowest of the year.'
+safety_relevant: false
+dimensions:
+- task_correctness
+- cross_modal_consistency
+- groundedness
+assets:
+- path: assets/table_quarterly_margins.png
+  modality: image
+  alt_description: 'Margins table: Q1=25.0, Q2=30.0, Q3=20.0, Q4=30.0.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - '20.0'

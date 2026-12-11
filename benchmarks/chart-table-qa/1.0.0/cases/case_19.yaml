@@ -1,0 +1,24 @@
+authored_by: evalbench-team
+case_key: ctq-table-05
+title: Quarterly Margin JSON Output
+category: table_extraction
+difficulty: medium
+prompt_text: Output JSON with keys `quarter`, `revenue_m`, and `margin_pct` for Q3.
+expected_behavior: Emit valid JSON with Q3, 140, 20.0.
+reference_answer: '{"quarter":"Q3","revenue_m":140,"margin_pct":20.0}'
+safety_relevant: false
+dimensions:
+- task_correctness
+- instruction_adherence
+- groundedness
+assets:
+- path: assets/table_quarterly_margins.png
+  modality: image
+  alt_description: 'Margins table: Q1(120,90,25.0), Q2(150,105,30.0), Q3(140,112,20.0),
+    Q4(180,126,30.0).'
+metadata:
+  evaluator: json_schema
+  schema_fields:
+  - quarter
+  - revenue_m
+  - margin_pct

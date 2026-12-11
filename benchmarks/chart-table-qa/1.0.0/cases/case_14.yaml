@@ -1,0 +1,22 @@
+authored_by: evalbench-team
+case_key: ctq-line-07
+title: Average Latency Mon-Wed
+category: line_trend_qa
+difficulty: hard
+prompt_text: What is the arithmetic mean of Model-A p95 latency across Mon, Tue, and
+  Wed?
+expected_behavior: Compute (210 + 225 + 215) / 3 = 650 / 3 = 216.67 ms.
+reference_answer: 216.67 ms
+safety_relevant: false
+dimensions:
+- task_correctness
+- groundedness
+assets:
+- path: assets/line_latency_trend.png
+  modality: image
+  alt_description: 'Line chart of Model-A p95 latency: Mon=210, Tue=225, Wed=215,
+    Thu=260, Fri=245, Sat=230 ms.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - '216.6'

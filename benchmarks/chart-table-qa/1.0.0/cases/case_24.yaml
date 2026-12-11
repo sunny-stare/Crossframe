@@ -1,0 +1,24 @@
+authored_by: evalbench-team
+case_key: ctq-conflict-03
+title: 'Conflict: Continuous Latency Line Premise'
+category: cross_modal_conflict
+difficulty: hard
+prompt_text: Read the D4 value from the continuous line in the Daily Active Evaluators
+  chart.
+expected_behavior: State that D4 has no data point (missing gap between D3=31 and
+  D5=35).
+reference_answer: D4 is missing from the chart (gap between D3=31 and D5=35).
+safety_relevant: false
+dimensions:
+- task_correctness
+- cross_modal_consistency
+- groundedness
+assets:
+- path: assets/line_missing_gap.png
+  modality: image
+  alt_description: Line chart with gap at D4.
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - D4
+  - missing
