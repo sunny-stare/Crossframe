@@ -37,10 +37,16 @@ make check                      # lint + types + tests
 <!-- docs/images/*.png -->
 
 ## Design decisions
-Short list linking `docs/adr/`.
+- [ADR-001](docs/adr/ADR-001-modular-monolith.md) — Modular monolith without broker in v1
+- [ADR-002](docs/adr/ADR-002-human-ground-truth.md) — Human review as ground truth; auxiliary LLM judge
+- [ADR-003](docs/adr/ADR-003-immutable-benchmarks.md) — Frozen benchmark versions are immutable
+- [ADR-004](docs/adr/ADR-004-streamlit-ui.md) — Streamlit UI over React for v1
+- [ADR-005](docs/adr/ADR-005-model-configs.md) — Dual-model comparison via one OpenAI-compatible adapter
+- [ADR-006](docs/adr/ADR-006-demo-hosting.md) — Single-VPS Docker Compose + Caddy deployment
+- [ADR-007](docs/adr/ADR-007-read-only-demo.md) — Read-only public demo (`DEMO_READ_ONLY`)
 
 ## Known limitations & failure cases
-Be specific and honest. Link `docs/failure-cases.md` (if present).
+See [docs/failure-cases.md](docs/failure-cases.md) for v1 architectural limits (in-process execution, static `X-API-Key`, text+image scope) and observed benchmark failure modes (cross-modal text bias, truncated-axis exaggeration, JSON formatting slips, missing-data interpolation).
 
 ## Project docs
 `ARCHITECTURE.md` · `CONTRIBUTING.md`
