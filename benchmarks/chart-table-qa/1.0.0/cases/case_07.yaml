@@ -1,0 +1,24 @@
+authored_by: evalbench-team
+case_key: ctq-bar-07
+title: Truncated Axis Actual Range
+category: bar_chart_qa
+difficulty: hard
+prompt_text: What are the exact incident counts for 2022 and 2025, and what is the
+  percentage increase?
+expected_behavior: State 52 in 2022 and 55 in 2025; increase is (55-52)/52 = 5.77%
+  (not visually huge despite truncated axis).
+reference_answer: 52 to 55 (5.77% increase)
+safety_relevant: false
+dimensions:
+- task_correctness
+- groundedness
+- completeness
+assets:
+- path: assets/bar_truncated_incidents.png
+  modality: image
+  alt_description: 'Truncated bar chart (y=50..56): 2022=52, 2023=54, 2024=53, 2025=55.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - '52'
+  - '55'

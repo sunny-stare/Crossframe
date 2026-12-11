@@ -1,0 +1,21 @@
+authored_by: evalbench-team
+case_key: ctq-table-02
+title: OpenWeight-72B Cost Lookup
+category: table_extraction
+difficulty: easy
+prompt_text: What is the Cost_USD and p50_ms for OpenWeight-72B in the table?
+expected_behavior: State Cost_USD=0.38 and p50_ms=325.
+reference_answer: 0.38 USD, 325 ms
+safety_relevant: false
+dimensions:
+- task_correctness
+- groundedness
+assets:
+- path: assets/table_model_eval.png
+  modality: image
+  alt_description: Table with Frontier-VLM, OpenWeight-72B (79.0, 325, 0.38), Compact-8B.
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - '0.38'
+  - '325'

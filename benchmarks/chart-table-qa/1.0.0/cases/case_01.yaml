@@ -1,0 +1,24 @@
+authored_by: evalbench-team
+case_key: ctq-bar-01
+title: Peak Monthly Cloud Spend
+category: bar_chart_qa
+difficulty: easy
+prompt_text: Which month had the highest cloud spend, and what was the exact value
+  in USD thousands?
+expected_behavior: Identify April (Apr) at 67 USD thousands.
+reference_answer: Apr (67 USD thousands)
+safety_relevant: false
+dimensions:
+- task_correctness
+- groundedness
+- completeness
+assets:
+- path: assets/bar_cloud_spend.png
+  modality: image
+  alt_description: 'Bar chart of Monthly Cloud Spend: Jan=42, Feb=58, Mar=51, Apr=67,
+    May=63 USD thousands.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - Apr
+  - '67'

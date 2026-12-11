@@ -1,0 +1,22 @@
+authored_by: evalbench-team
+case_key: ctq-bar-05
+title: Total Support Tickets Sum
+category: bar_chart_qa
+difficulty: hard
+prompt_text: Calculate the total number of support tickets across all five teams.
+expected_behavior: Sum 110 + 85 + 195 + 70 + 140 = 600.
+reference_answer: '600'
+safety_relevant: false
+dimensions:
+- task_correctness
+- groundedness
+- completeness
+assets:
+- path: assets/bar_support_tickets.png
+  modality: image
+  alt_description: 'Bar chart of Support Tickets by Team: Auth=110, Billing=85, API=195,
+    UI=70, Infra=140.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - '600'

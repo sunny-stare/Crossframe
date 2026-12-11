@@ -1,0 +1,22 @@
+authored_by: evalbench-team
+case_key: ctq-bar-04
+title: Support Tickets Highest Team
+category: bar_chart_qa
+difficulty: easy
+prompt_text: Which team received the most support tickets in Q1 2026?
+expected_behavior: Identify API with 195 tickets.
+reference_answer: API (195)
+safety_relevant: false
+dimensions:
+- task_correctness
+- groundedness
+assets:
+- path: assets/bar_support_tickets.png
+  modality: image
+  alt_description: 'Bar chart of Support Tickets by Team: Auth=110, Billing=85, API=195,
+    UI=70, Infra=140.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - API
+  - '195'

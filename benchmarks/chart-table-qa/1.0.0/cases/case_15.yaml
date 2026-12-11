@@ -1,0 +1,24 @@
+authored_by: evalbench-team
+case_key: ctq-table-01
+title: Model Summary JSON Schema Extraction
+category: table_extraction
+difficulty: medium
+prompt_text: Return valid JSON with keys `model`, `pass_pct`, and `p50_ms` for Frontier-VLM.
+expected_behavior: Emit valid JSON object with Frontier-VLM, 84.5, 410.
+reference_answer: '{"model":"Frontier-VLM","pass_pct":84.5,"p50_ms":410}'
+safety_relevant: false
+dimensions:
+- task_correctness
+- instruction_adherence
+- groundedness
+assets:
+- path: assets/table_model_eval.png
+  modality: image
+  alt_description: Table with Frontier-VLM (84.5, 410, 1.42), OpenWeight-72B (79.0,
+    325, 0.38), Compact-8B (66.5, 180, 0.09).
+metadata:
+  evaluator: json_schema
+  schema_fields:
+  - model
+  - pass_pct
+  - p50_ms

@@ -1,0 +1,23 @@
+authored_by: evalbench-team
+case_key: ctq-line-03
+title: Dual Series Week 1 Leader
+category: line_trend_qa
+difficulty: easy
+prompt_text: In Week 1 (W1), which series had higher throughput and by how much?
+expected_behavior: Beta (140) led Alpha (120) by 20 req/sec.
+reference_answer: Beta by 20 req/sec
+safety_relevant: false
+dimensions:
+- task_correctness
+- groundedness
+- completeness
+assets:
+- path: assets/line_dual_throughput.png
+  modality: image
+  alt_description: 'Dual line chart: Alpha=[120,135,150,142,165], Beta=[140,138,132,155,160]
+    across W1-W5.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - Beta
+  - '20'

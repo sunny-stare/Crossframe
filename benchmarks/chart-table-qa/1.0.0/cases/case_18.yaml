@@ -1,0 +1,20 @@
+authored_by: evalbench-team
+case_key: ctq-table-04
+title: Warehouse Total On-Hand Sum
+category: table_extraction
+difficulty: hard
+prompt_text: Compute the total On_Hand units across all four warehouse SKUs.
+expected_behavior: Sum 140 + 45 + 88 + 12 = 285.
+reference_answer: '285'
+safety_relevant: false
+dimensions:
+- task_correctness
+- groundedness
+assets:
+- path: assets/table_warehouse_stock.png
+  modality: image
+  alt_description: 'Warehouse table: SKU-101=140, SKU-204=45, SKU-309=88, SKU-412=12.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - '285'

@@ -1,0 +1,22 @@
+authored_by: evalbench-team
+case_key: ctq-line-01
+title: Peak Latency Day
+category: line_trend_qa
+difficulty: easy
+prompt_text: On which day did Model-A p95 latency reach its peak, and at what value?
+expected_behavior: Identify Thu at 260 ms.
+reference_answer: Thu (260 ms)
+safety_relevant: false
+dimensions:
+- task_correctness
+- groundedness
+assets:
+- path: assets/line_latency_trend.png
+  modality: image
+  alt_description: 'Line chart of Model-A p95 latency: Mon=210, Tue=225, Wed=215,
+    Thu=260, Fri=245, Sat=230 ms.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - Thu
+  - '260'

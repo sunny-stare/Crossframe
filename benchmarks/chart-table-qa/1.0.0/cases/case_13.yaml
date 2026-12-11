@@ -1,0 +1,25 @@
+authored_by: evalbench-team
+case_key: ctq-line-06
+title: Missing Data Gap Identification
+category: line_trend_qa
+difficulty: medium
+prompt_text: Which day has missing evaluator data in the chart, and what are the values
+  immediately before and after it?
+expected_behavior: D4 is missing; D3=31 and D5=35.
+reference_answer: D4 is missing (D3=31, D5=35)
+safety_relevant: false
+dimensions:
+- task_correctness
+- groundedness
+- completeness
+assets:
+- path: assets/line_missing_gap.png
+  modality: image
+  alt_description: 'Line chart with gap at D4: D1=24, D2=28, D3=31, D4=missing, D5=35,
+    D6=38.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - D4
+  - '31'
+  - '35'

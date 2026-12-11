@@ -1,0 +1,21 @@
+authored_by: evalbench-team
+case_key: ctq-line-02
+title: Latency Wed-to-Thu Jump
+category: line_trend_qa
+difficulty: medium
+prompt_text: By how many milliseconds did latency increase from Wed to Thu?
+expected_behavior: Compute 260 - 215 = 45 ms.
+reference_answer: 45 ms
+safety_relevant: false
+dimensions:
+- task_correctness
+- groundedness
+assets:
+- path: assets/line_latency_trend.png
+  modality: image
+  alt_description: 'Line chart of Model-A p95 latency: Mon=210, Tue=225, Wed=215,
+    Thu=260, Fri=245, Sat=230 ms.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - '45'

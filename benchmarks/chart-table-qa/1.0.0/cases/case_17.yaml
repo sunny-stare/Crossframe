@@ -1,0 +1,23 @@
+authored_by: evalbench-team
+case_key: ctq-table-03
+title: SKUs Below Reorder Point
+category: table_extraction
+difficulty: medium
+prompt_text: List every SKU whose On_Hand quantity is strictly below its Reorder_Pt.
+expected_behavior: Identify SKU-204 (45 < 60) and SKU-412 (12 < 50).
+reference_answer: SKU-204 and SKU-412
+safety_relevant: false
+dimensions:
+- task_correctness
+- groundedness
+- completeness
+assets:
+- path: assets/table_warehouse_stock.png
+  modality: image
+  alt_description: 'Warehouse table: SKU-101 (140/100), SKU-204 (45/60), SKU-309 (88/80),
+    SKU-412 (12/50).'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - SKU-204
+  - SKU-412

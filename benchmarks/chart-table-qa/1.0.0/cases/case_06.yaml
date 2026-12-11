@@ -1,0 +1,21 @@
+authored_by: evalbench-team
+case_key: ctq-bar-06
+title: SLA Breaches EU-Cent vs AP-South Ratio
+category: bar_chart_qa
+difficulty: medium
+prompt_text: How many more SLA breaches did EU-Cent have compared to AP-South?
+expected_behavior: Compute 22 - 5 = 17.
+reference_answer: '17'
+safety_relevant: false
+dimensions:
+- task_correctness
+- groundedness
+assets:
+- path: assets/bar_sla_breaches.png
+  modality: image
+  alt_description: 'Bar chart of Weekly SLA Breaches: US-East=14, US-West=9, EU-Cent=22,
+    AP-South=5.'
+metadata:
+  evaluator: required_phrases
+  required_phrases:
+  - '17'
