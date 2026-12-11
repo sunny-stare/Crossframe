@@ -16,6 +16,8 @@ def test_adrs_and_failure_cases_exist_and_linked() -> None:
         "docs/adr/ADR-006-demo-hosting.md",
         "docs/adr/ADR-007-read-only-demo.md",
         "docs/failure-cases.md",
+        "docs/diagrams/architecture.png",
+        "docs/images/dashboard_overview.png",
     ]
     for rel in expected_docs:
         assert Path(rel).is_file(), f"Missing doc: {rel}"
