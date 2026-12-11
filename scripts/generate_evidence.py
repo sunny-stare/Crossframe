@@ -6,7 +6,6 @@ import argparse
 import asyncio
 import hashlib
 import json
-import subprocess
 from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -67,15 +66,15 @@ def _det_uuid(label: str) -> UUID:
 
 
 def _git_sha() -> str:
-    try:
-        out = subprocess.check_output(  # noqa: S603
-            ["git", "rev-parse", "--short", "HEAD"],  # noqa: S607
-            text=True,
-            stderr=subprocess.DEVNULL,
-        )
-        return out.strip()
-    except Exception:
+    head = Path(".git/HEAD")
+    if not head.is_file():
         return "local-dev"
+    ref_or_sha = head.read_text(encoding="utf-8").strip()
+    if ref_or_sha.startswith("ref: "):
+        ref_path = Path(".git") / ref_or_sha.removeprefix("ref: ")
+        if ref_path.is_file():
+            return ref_path.read_text(encoding="utf-8").strip()[:7]
+    return ref_or_sha[:7] or "local-dev"
 
 
 def _load_benchmark(
