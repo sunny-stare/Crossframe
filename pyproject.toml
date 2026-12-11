@@ -67,8 +67,12 @@ mypy_path = "src"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
+filterwarnings = [
+  "ignore:cannot collect test class 'TestCase.*':pytest.PytestCollectionWarning",
+]
 markers = [
   "integration: needs Docker (Postgres via testcontainers)",
   "e2e: end-to-end with FakeAdapter",

@@ -245,3 +245,39 @@ async def test_run_repo_cases_run_lifecycle_and_results() -> None:
     repo_missing = RunRepository(_FakeDb([_FakeResult([])]))  # type: ignore[arg-type]  # in-memory session fake
     with pytest.raises(NotFoundError):
         await repo_missing.get_run(uuid4())
+
+    repo_queries = RunRepository(
+        _FakeDb(  # type: ignore[arg-type]
+            [
+                _FakeResult([run_row]),  # get_run
+                _FakeResult([1]),  # _count_results
+                _FakeResult([run_row, run_row]),  # list_runs (limit=1 -> has_more=True)
+                _FakeResult([1]),  # _count_results
+                _FakeResult([run_row.id]),  # list_run_results exists check
+                _FakeResult([res_row, res_row]),  # list_run_results rows
+                _FakeResult([]),  # list_run_results missing run
+            ]
+        )
+    )
+    fetched = await repo_queries.get_run(run_row.id)
+    assert fetched.id == run_row.id
+    assert fetched.completed_cases == 1
+
+    page_runs = await repo_queries.list_runs(limit=1, cursor=str(uuid4()))
+    assert len(page_runs.items) == 1
+    assert page_runs.next_cursor == str(run_row.id)
+
+    page_res = await repo_queries.list_run_results(
+        run_row.id,
+        status=RunResultStatus.OK,
+        category="bar_chart_qa",
+        limit=1,
+        cursor=str(uuid4()),
+    )
+    assert len(page_res.items) == 1
+    assert page_res.next_cursor == str(res_row.id)
+
+    with pytest.raises(NotFoundError):
+        await repo_queries.list_run_results(
+            uuid4(), status=None, category=None, limit=10, cursor=None
+        )
