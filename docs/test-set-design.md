@@ -1,15 +1,6 @@
 # Test Set Design — Chart & Table Reading Benchmark
 
-> Status: **v1.0 design baseline** (`Before M1` decision, aligned with `ARCHITECTURE.md` §5.1).
-
-## 1. Domain & Scope
-
-**Chosen domain:** **Chart & Table Reading** (quantitative visual grounding over synthetic and openly licensed charts, plots, and data tables).
-
-**Why this domain:**
-- High market relevance for enterprise BI, analytics, and multimodal agent workflows.
-- Deterministic ground truth: exact numeric values, trends, and structured JSON/table extraction map cleanly to automated rule evaluators (`exact_match`, `json_schema`, `required_phrases`).
-- Zero copyright risk: every PNG asset is generated from committed Python scripts (`matplotlib` / `plotly`) or authored original datasets under `MIT` / `CC0-1.0`.
+The [versioned benchmark](../benchmarks/chart-table-qa/1.0.0) evaluates whether a model can read numeric values, follow output constraints, and challenge a misleading prompt using evidence from a chart or table. Its generated images and reference answers allow individual cases to be inspected and scored offline.
 
 ### Inclusion criteria
 1. Every case contains at least one text prompt and, for multimodal cases, ≥1 crisp PNG chart/table asset (`>= 800px` wide, legible labels) with a mandatory `alt_description` ground-truth summary.
@@ -41,7 +32,7 @@
 2. Write `cases/<case_key>.yaml` with `alt_description`, `expected_behavior`, `reference_answer`, `safety_relevant`, and metadata.
 3. Peer-check against inclusion criteria before freezing (`benchmark_versions.status = 'frozen'`).
 
-## 4. Success Metrics (`PLAN.md` M7 Evidence)
+## 4. Success Metrics
 
 - **Per-dimension pass rate** (`passed / scored` by `evaluator_type`: `rule`, `llm_judge`, `human`).
 - **Inter-rater agreement**: Cohen's $\kappa$ (binary pass/fail) and Krippendorff's $\alpha$ (ordinal `0–4`) with doubly-reviewed subset size $n \ge 30$.
