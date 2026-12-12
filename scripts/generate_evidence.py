@@ -370,6 +370,10 @@ async def generate_evidence(
         comparison_export=comp_export,
         agreement=agreement,
         out_dir=out_dir,
+        source_note=(
+            "Deterministic example generated with `scripts/generate_evidence.py`. "
+            "Model outputs, latency, cost, and reviewer scores are simulated."
+        ),
     )
 
 

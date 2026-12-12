@@ -1,7 +1,6 @@
-# ARCHITECTURE — Multimodal AI Evaluation & Benchmarking Workbench
+# Crossframe architecture
 
-> Status: **v0.1 design baseline.** This file is the source of truth for schema, API contracts,
-> folder layout and tech choices. Change it in the same PR as the code that diverges from it.
+This document preserves the original design, including proposed extensions. For the shipped interfaces, see the [API](src/evalbench/api), [adapters](src/evalbench/adapters), and [database migrations](migrations/versions). The [decision records](docs/adr) explain the main trade-offs.
 
 ## 1. Purpose and scope
 
@@ -17,8 +16,7 @@ regression, JSON/CSV export, Docker deployment.
 **Out of scope (v1):** audio/video (add only with tests, see §12), fine-tuning, multi-tenant auth,
 distributed workers, real-time streaming of model output.
 
-**Honesty constraint:** every number shown in docs, README or resume bullets must be produced by a
-script in `scripts/` from rows in the database. No hand-typed metrics.
+The [example report](docs/results/report.md) uses deterministic fixtures. Database-backed reports use the same renderer with persisted run exports.
 
 ## 2. System context
 
@@ -60,7 +58,7 @@ execute in a background task inside the API process, with state persisted so a c
 | Stats | `numpy`, `scipy`, `scikit-learn` (kappa), `krippendorff` | Agreement + clustering; no hand-rolled statistics |
 | Clustering (failure clusters) | TF-IDF + KMeans over rationale text, with tag-based grouping as primary | Cheap, explainable; embeddings optional later |
 | Tests | `pytest`, `pytest-asyncio`, `respx`, `testcontainers` (Postgres) | Real DB in integration tests |
-| Lint/format/types | `ruff`, `mypy --strict` | See AGENTS.md |
+| Lint/format/types | `ruff`, `mypy --strict` | Configured in `pyproject.toml` |
 | Packaging | Docker (multi-stage) + `docker compose` | One-command local run |
 | CI | GitHub Actions | lint → types → unit → integration → build image |
 | Observability | Structured JSON logs (`structlog`) in v1; OpenTelemetry/Langfuse **only after** v1 works | Per source plan |
@@ -69,7 +67,7 @@ execute in a background task inside the API process, with state persisted so a c
 
 ```
 multimodal-eval-workbench/
-├── AGENTS.md  ARCHITECTURE.md  PLAN.md  README.md  LICENSE
+├── ARCHITECTURE.md  README.md  LICENSE
 ├── pyproject.toml  uv.lock  Makefile  docker-compose.yml  Dockerfile  .env.example
 ├── alembic.ini
 ├── migrations/versions/                 # Alembic only; never edit applied migrations
