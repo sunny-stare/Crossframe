@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Image tag to deploy (e.g. 0.1.0)"
+        description: "Image tag to deploy (e.g. 1.0.0)"
         required: true
 permissions:
   contents: read
@@ -23,4 +23,6 @@ jobs:
           ssh -i key -o StrictHostKeyChecking=accept-new "$USER@$HOST" \
             "cd /opt/app && IMAGE=$IMAGE docker compose -f docker-compose.prod.yml pull && \
              IMAGE=$IMAGE docker compose -f docker-compose.prod.yml up -d && \
-             docker compose -f docker-compose.prod.yml exec -T api alembic upgrade head"
+             docker compose -f docker-compose.prod.yml exec -T api alembic upgrade head && \
+             docker compose -f docker-compose.prod.yml exec -T api python -m scripts.seed_demo --benchmark-path chart-table-qa/1.0.0 && \
+             docker compose -f docker-compose.prod.yml exec -T api python -c \"import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/v1/health/ready')\""

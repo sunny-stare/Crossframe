@@ -19,7 +19,7 @@ from evalbench.repositories.run_repo import RunRepository
 from evalbench.schemas.benchmark import BenchmarkVersionStatus
 from evalbench.schemas.comparison import ComparisonCreateRequest, EvaluatorBasis
 from evalbench.schemas.evaluation import ScoreRunRequest
-from evalbench.schemas.run import ModelConfigCreate, ModelParams, RunCreateRequest
+from evalbench.schemas.run import ModelConfigCreate, ModelParams, RunCreateRequest, RunStatus
 from evalbench.services.benchmark_service import BenchmarkService
 from evalbench.services.comparison_service import ComparisonService
 from evalbench.services.run_service import RunService
@@ -75,14 +75,16 @@ async def seed_demo_database(benchmark_path: str = "demo/0.1.0") -> dict[str, st
             idempotency_key=f"seed-base-{version.id}",
             schedule_background=False,
         )
-        await run_svc.execute_run(base_run.id)
+        if base_run.status != RunStatus.COMPLETED:
+            await run_svc.execute_run(base_run.id)
 
         cand_run = await run_svc.start_run(
             RunCreateRequest(benchmark_version_id=version.id, model_config_id=cand_cfg.id),
             idempotency_key=f"seed-cand-{version.id}",
             schedule_background=False,
         )
-        await run_svc.execute_run(cand_run.id)
+        if cand_run.status != RunStatus.COMPLETED:
+            await run_svc.execute_run(cand_run.id)
 
         scoring_svc = ScoringService(
             repo=EvaluationRepository(db),
