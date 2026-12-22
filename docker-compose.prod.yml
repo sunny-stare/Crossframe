@@ -1,13 +1,17 @@
-# Single-host demo stack: Caddy (auto-HTTPS) -> app. Used by .github/workflows/deploy.yml
+# Single-host demo stack: Caddy (auto-HTTPS) -> api / ui -> db. Used by .github/workflows/deploy.yml
 services:
   caddy:
     image: caddy:2
+    env_file: .env.prod
     ports: ["80:80", "443:443"]
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
-    depends_on: [api]
+    depends_on:
+      api: { condition: service_healthy }
+      ui: { condition: service_healthy }
     restart: unless-stopped
+
   db:
     image: postgres:16
     env_file: .env.prod
@@ -15,13 +19,24 @@ services:
       POSTGRES_USER: app
       POSTGRES_DB: app
     volumes: [pg_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
     restart: unless-stopped
+
   api:
     image: ${IMAGE}
     env_file: .env.prod
     environment:
+      ENVIRONMENT: demo
       DEMO_READ_ONLY: "true"
-    depends_on: [db]
+      ASSETS_ROOT: /app/data/assets
+    volumes:
+      - assets_data:/app/data
+    depends_on:
+      db: { condition: service_healthy }
     restart: unless-stopped
 
   ui:
@@ -30,10 +45,24 @@ services:
     environment:
       EVALBENCH_API_URL: http://api:8000
       DEMO_READ_ONLY: "true"
-    depends_on: [api]
+    volumes:
+      - assets_data:/app/data:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request as u; u.urlopen('http://127.0.0.1:8501/_stcore/health')",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      api: { condition: service_healthy }
     restart: unless-stopped
 
 volumes:
   pg_data:
   caddy_data:
-
+  assets_data:
